@@ -63,3 +63,26 @@ test("el foco de teclado es visible", async ({ page }) => {
   });
   expect(outline).not.toBe("none");
 });
+
+test("la foto de la cabecera se carga con prioridad", async ({ page }) => {
+  await page.goto("/es");
+  const photo = page.getByRole("img", { name: "Gustavo Sandin Carral" });
+  expect(await photo.getAttribute("loading")).not.toBe("lazy");
+  await expect(photo).toHaveAttribute("fetchpriority", "high");
+});
+
+test.describe("foto en móvil", () => {
+  test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+
+  test("en móvil la foto se descarga al tamaño del avatar", async ({
+    page,
+  }) => {
+    await page.goto("/es");
+    const photo = page.getByRole("img", { name: "Gustavo Sandin Carral" });
+    await expect(photo).toBeVisible();
+    const src = await photo.evaluate((img: HTMLImageElement) => img.currentSrc);
+    const width = Number(new URL(src).searchParams.get("w"));
+    // Avatar de 112 px a 3x: basta con 384 px, no con la foto a 1080+.
+    expect(width).toBeLessThanOrEqual(384);
+  });
+});

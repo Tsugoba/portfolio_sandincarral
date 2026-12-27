@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { getContent } from "@/content";
+import { BuiltWithAi } from "./sections/BuiltWithAi";
 import { Contact } from "./sections/Contact";
 import { Education } from "./sections/Education";
 import { Experience } from "./sections/Experience";
@@ -9,6 +10,16 @@ import { HowIWork } from "./sections/HowIWork";
 
 describe.each(["es", "en"] as const)("portada en %s", (locale) => {
   const content = getContent(locale);
+
+  test("el enlace de la tarjeta de IA lleva a la sección del README", () => {
+    render(<BuiltWithAi content={content.builtWithAi} />);
+    expect(
+      screen.getByRole("link", { name: content.builtWithAi.cta }),
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/Tsugoba/portfolio_sandincarral#cómo-construí-esta-web-con-ia",
+    );
+  });
 
   test("el h1 es el nombre", () => {
     render(<Hero content={content.hero} />);

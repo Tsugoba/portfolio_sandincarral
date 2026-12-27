@@ -5,6 +5,8 @@ export const es: Content = {
     title: "Gustavo Sandin Carral · Desarrollador Frontend",
     description:
       "Desarrollador frontend con React y Next.js y más de 10 años creando software, en camino a la dirección de proyectos.",
+    ogImageAlt:
+      "Gustavo Sandin Carral, desarrollador frontend (React / Next.js)",
   },
   nav: {
     projects: "Proyectos",

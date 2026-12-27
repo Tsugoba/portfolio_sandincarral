@@ -7,7 +7,8 @@ import { TypedLines } from "../code/TypedLines";
 import { PixelRobot } from "./PixelRobot";
 import styles from "./BuiltWithAi.module.css";
 
-const REPO_README = "https://github.com/Tsugoba/portfolio_sandincarral#readme";
+const REPO_README =
+  "https://github.com/Tsugoba/portfolio_sandincarral#cómo-construí-esta-web-con-ia";
 const SECRET = "claude";
 
 function isTypingField(target: EventTarget | null) {

@@ -39,8 +39,10 @@ export function Hero({ content }: { content: HeroContent }) {
         alt={content.photoAlt}
         width={800}
         height={800}
-        sizes="(max-width: 820px) 100vw, 380px"
-        priority
+        sizes="(max-width: 820px) 112px, 380px"
+        preload
+        loading="eager"
+        fetchPriority="high"
       />
     </section>
   );
