@@ -66,3 +66,42 @@ test("la consola da una pista a quien curiosea el código", async ({ page }) => 
   await page.goto("/es");
   await expect.poll(() => logs.join("\n")).toContain("claude");
 });
+
+test.describe("easter egg en móvil", () => {
+  test.use({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+
+  const tapRhythm = async (
+    page: import("@playwright/test").Page,
+    gaps: number[],
+  ) => {
+    const card = page.locator("[data-easter-egg]").locator("..");
+    await card.scrollIntoViewIfNeeded();
+    const box = (await card.boundingBox())!;
+    const x = box.x + 20;
+    const y = box.y + 20;
+    await page.touchscreen.tap(x, y);
+    for (const gap of gaps) {
+      await page.waitForTimeout(gap);
+      await page.touchscreen.tap(x, y);
+    }
+  };
+
+  test("el ritmo tan · tan · ta-tan · tan sobre la tarjeta muestra el robot", async ({
+    page,
+  }) => {
+    await page.goto("/es");
+    await tapRhythm(page, [550, 550, 200, 550]);
+    await expect(page.locator("[data-robot]")).toBeVisible();
+  });
+
+  test("toques regulares no lo muestran", async ({ page }) => {
+    await page.goto("/es");
+    await tapRhythm(page, [450, 450, 450, 450]);
+    await page.waitForTimeout(300);
+    await expect(page.locator("[data-robot]")).toHaveCount(0);
+  });
+});

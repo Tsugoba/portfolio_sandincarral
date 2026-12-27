@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { matchesRhythm, SECRET_RHYTHM } from "@/lib/rhythm";
 import type { BuiltWithAiContent } from "@/content";
 import { TypedLines } from "../code/TypedLines";
 import { PixelRobot } from "./PixelRobot";
@@ -19,6 +20,17 @@ function isTypingField(target: EventTarget | null) {
 
 export function BuiltWithAi({ content }: { content: BuiltWithAiContent }) {
   const [revealed, setRevealed] = useState(false);
+  const taps = useRef<number[]>([]);
+
+  // En móvil, sin teclado: tocar la tarjeta con el ritmo tan · tan · ta-tan · tan.
+  const onPointerDown = (event: PointerEvent<HTMLElement>) => {
+    if (revealed || (event.target as HTMLElement).closest("a, button")) return;
+    taps.current = [
+      ...taps.current.slice(-SECRET_RHYTHM.length),
+      event.timeStamp,
+    ];
+    if (matchesRhythm(taps.current, SECRET_RHYTHM)) setRevealed(true);
+  };
 
   useEffect(() => {
     console.info(content.consoleHint);
@@ -37,7 +49,11 @@ export function BuiltWithAi({ content }: { content: BuiltWithAiContent }) {
   }, [revealed]);
 
   return (
-    <section className={styles.card} aria-labelledby="built-with-ai-title">
+    <section
+      className={styles.card}
+      aria-labelledby="built-with-ai-title"
+      onPointerDown={onPointerDown}
+    >
       <h3 id="built-with-ai-title" className={styles.title}>
         {content.title}
       </h3>
