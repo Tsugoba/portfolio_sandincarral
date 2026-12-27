@@ -9,10 +9,16 @@ function terminalLines(content: EducationContent): CodeLine[] {
     { text: ` ${name}` },
   ];
   return [
-    [{ text: "$", kind: "prompt" }, { text: " ls education/studies" }],
+    [
+      { text: "$", kind: "prompt", decorative: true },
+      { text: " ls education/studies" },
+    ],
     ...content.studies.map((study) => entry(study.period, study.name)),
     [],
-    [{ text: "$", kind: "prompt" }, { text: " ls education/certifications" }],
+    [
+      { text: "$", kind: "prompt", decorative: true },
+      { text: " ls education/certifications" },
+    ],
     ...content.certifications.map((cert) => entry(cert.label, cert.name)),
   ];
 }

@@ -22,6 +22,10 @@
   color: var(--text);
 }
 
+.inline {
+  white-space: pre-wrap;
+}
+
 .pending {
   visibility: hidden;
 }

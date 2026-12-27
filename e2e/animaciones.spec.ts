@@ -70,3 +70,59 @@ test.describe("con reducir movimiento", () => {
     );
   });
 });
+
+const greeting = "hola, soy Gustavo Sandin Carral";
+const typedGreeting = typedText("h1 [aria-hidden='true']");
+
+test("el saludo se escribe al cargar", async ({ page }) => {
+  await page.goto("/es");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
+    greeting,
+  );
+  await expect
+    .poll(() => typedGreeting(page), { timeout: 3000 })
+    .toContain(greeting);
+});
+
+test("la hoja de ruta se rellena hasta la fase actual", async ({ page }) => {
+  await page.goto("/es");
+  const bar = page.getByRole("progressbar");
+  await expect(bar).toHaveAttribute("aria-valuetext", "fase 3 de 4");
+  await bar.scrollIntoViewIfNeeded();
+  await expect
+    .poll(
+      () =>
+        bar.evaluate((el) => {
+          const fill = el.firstElementChild!.getBoundingClientRect().width;
+          return Math.round((fill / el.getBoundingClientRect().width) * 100);
+        }),
+      { timeout: 3000 },
+    )
+    .toBe(63);
+});
+
+test("el cambio de tema es suave", async ({ page }) => {
+  await page.goto("/es");
+  const duration = await page.evaluate(
+    () => getComputedStyle(document.body).transitionDuration,
+  );
+  expect(duration).toContain("0.2s");
+});
+
+test.describe("con reducir movimiento (animaciones a, b y c)", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("todo aparece en su estado final al instante", async ({ page }) => {
+    await page.goto("/es");
+    expect(await typedGreeting(page)).toContain(greeting);
+    const ratio = await page.getByRole("progressbar").evaluate((el) => {
+      const fill = el.firstElementChild!.getBoundingClientRect().width;
+      return Math.round((fill / el.getBoundingClientRect().width) * 100);
+    });
+    expect(ratio).toBe(63);
+    const duration = await page.evaluate(
+      () => getComputedStyle(document.body).transitionDuration,
+    );
+    expect(duration).toBe("0s");
+  });
+});

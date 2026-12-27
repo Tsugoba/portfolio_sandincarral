@@ -12,6 +12,8 @@ import styles from "./TypedLines.module.css";
 export type CodeToken = {
   text: string;
   kind?: "keyword" | "string" | "comment" | "prompt";
+  /** Símbolos decorativos (como «>» o «$») que los lectores de pantalla no leen. */
+  decorative?: boolean;
 };
 
 export type CodeLine = CodeToken[];
@@ -22,6 +24,8 @@ type Props = {
   duration?: number;
   /** "view": empieza al entrar en pantalla. "load": empieza al cargar. */
   trigger?: "view" | "load";
+  /** Para usarlo dentro de un encabezado o párrafo: todo en elementos en línea. */
+  inline?: boolean;
 };
 
 const TICK_MS = 16;
@@ -55,11 +59,21 @@ export function TypedLines({
   lines,
   duration = 2000,
   trigger = "view",
+  inline = false,
 }: Props) {
   const fullText = lines
     .map((line) => line.map((token) => token.text).join(""))
     .join("\n");
   const total = fullText.length;
+  const readerText = lines
+    .map((line) =>
+      line
+        .filter((token) => !token.decorative)
+        .map((token) => token.text)
+        .join("")
+        .trim(),
+    )
+    .join("\n");
   const animate = useSyncExternalStore(
     noSubscription,
     () => canAnimate(trigger),
@@ -67,7 +81,7 @@ export function TypedLines({
   );
   const [typed, setTyped] = useState(0);
   const [finished, setFinished] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!animate || finished) return;
@@ -111,12 +125,17 @@ export function TypedLines({
   const cursor = (
     <span className={shown < total ? styles.cursorTyping : styles.cursor} />
   );
+  const Wrapper = inline ? "span" : "div";
+  const Visual = inline ? "span" : "pre";
   return (
-    <div ref={ref} className={styles.wrapper}>
+    <Wrapper ref={ref as never} className={styles.wrapper}>
       <span className={styles.srOnly} data-full-text="">
-        {fullText}
+        {readerText}
       </span>
-      <pre className={styles.code} aria-hidden="true">
+      <Visual
+        className={inline ? styles.inline : styles.code}
+        aria-hidden="true"
+      >
         {withOffsets(lines).map(({ tokens, newlineAt }, i) => (
           <Fragment key={i}>
             {tokens.map((token, j) => {
@@ -146,7 +165,7 @@ export function TypedLines({
           </Fragment>
         ))}
         {shown >= total ? cursor : null}
-      </pre>
-    </div>
+      </Visual>
+    </Wrapper>
   );
 }

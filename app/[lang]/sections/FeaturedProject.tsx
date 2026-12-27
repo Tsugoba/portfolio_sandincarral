@@ -2,12 +2,21 @@ import Image from "next/image";
 import type { ProjectContent } from "@/content";
 import type { Locale } from "@/i18n/config";
 import styles from "./FeaturedProject.module.css";
+import { RoadmapBar } from "./RoadmapBar";
 import shared from "./section.module.css";
 
 const screenshots: Record<Locale, string> = {
   es: "/koban-inicio-es.png",
   en: "/koban-home-en.png",
 };
+
+// Hasta la mitad de la fase en curso: (fases hechas + 0,5) / total.
+function progress(content: ProjectContent) {
+  const steps = content.roadmap.steps;
+  const done = steps.filter((step) => step.status === "done").length;
+  const current = steps.some((step) => step.status === "in-progress") ? 0.5 : 0;
+  return ((done + current) / steps.length) * 100;
+}
 
 export function FeaturedProject({
   content,
@@ -54,6 +63,11 @@ export function FeaturedProject({
             <h3>{content.roadmap.title}</h3>
             <p>{content.roadmap.phase}</p>
           </div>
+          <RoadmapBar
+            percent={progress(content)}
+            name={content.roadmap.title}
+            label={content.roadmap.phase}
+          />
           <ol aria-label={content.roadmap.title}>
             {content.roadmap.steps.map((step) => (
               <li key={step.name} data-status={step.status}>
