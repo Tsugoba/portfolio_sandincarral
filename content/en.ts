@@ -13,6 +13,7 @@ export const en: Content = {
     contact: "Contact",
     language: "Language",
     sections: "Sections",
+    openMenu: "Menu",
     themeToLight: "Light mode",
     themeToDark: "Dark mode",
   },

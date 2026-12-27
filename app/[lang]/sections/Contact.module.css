@@ -9,7 +9,7 @@
   border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--card);
-  scroll-margin-top: 16px;
+  scroll-margin-top: 88px;
 }
 
 .title {

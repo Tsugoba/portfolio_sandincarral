@@ -1,19 +1,29 @@
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 12px 24px;
   max-width: var(--max-width);
+  min-height: 72px;
   margin: 0 auto;
-  padding: 20px clamp(16px, 4vw, 40px);
+  padding: 0 clamp(16px, 4vw, 40px);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  margin-right: auto;
   font-weight: 700;
+  white-space: nowrap;
   text-decoration: none;
 }
 
@@ -28,10 +38,15 @@
   font-size: 0.9rem;
 }
 
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
 .sections {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
+  gap: 20px;
   font-size: 0.95rem;
   color: var(--muted);
 }
@@ -40,6 +55,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  white-space: nowrap;
   text-decoration: none;
 }
 
@@ -53,28 +69,108 @@
   gap: 10px;
 }
 
-@media (max-width: 820px) {
-  .sections {
-    order: 3;
-    width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
+.burger {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
 
-  .sections a {
-    flex: none;
+/* Tres líneas que se convierten en una X al abrir. */
+.burgerLines,
+.burgerLines::before,
+.burgerLines::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.burgerLines {
+  position: relative;
+}
+
+.burgerLines::before,
+.burgerLines::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.burgerLines::before {
+  top: -6px;
+}
+
+.burgerLines::after {
+  top: 6px;
+}
+
+.burger[aria-expanded="true"] .burgerLines {
+  background: transparent;
+}
+
+.burger[aria-expanded="true"] .burgerLines::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.burger[aria-expanded="true"] .burgerLines::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .burgerLines::before,
+  .burgerLines::after {
+    transition:
+      transform 0.2s ease,
+      top 0.2s ease;
   }
 }
 
-/* En móvil solo el monograma: el nombre sigue disponible para lectores. */
-@media (max-width: 600px) {
-  .header {
-    padding-top: 12px;
-    padding-bottom: 4px;
-    row-gap: 4px;
+@media (max-width: 1024px) {
+  .burger {
+    display: inline-grid;
   }
 
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 16px clamp(16px, 4vw, 40px) 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .menu[data-open] {
+    display: flex;
+  }
+
+  .sections {
+    flex-direction: column;
+    gap: 0;
+    font-size: 1.0625rem;
+    color: var(--text);
+  }
+
+  .sections a {
+    min-height: 48px;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 340px) {
   .brandName {
     position: absolute;
     width: 1px;
