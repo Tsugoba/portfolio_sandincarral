@@ -1,11 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { vi } from "vitest";
-import { SelectorIdioma } from "./SelectorIdioma";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/es/proyectos" }));
 
 test("enlaza a la misma página en el otro idioma", () => {
-  render(<SelectorIdioma actual="es" etiqueta="Idioma" />);
+  render(<LanguageSwitcher current="es" label="Idioma" />);
   expect(screen.getByRole("link", { name: "EN" })).toHaveAttribute(
     "href",
     "/en/proyectos",
@@ -13,7 +13,7 @@ test("enlaza a la misma página en el otro idioma", () => {
 });
 
 test("marca el idioma actual", () => {
-  render(<SelectorIdioma actual="es" etiqueta="Idioma" />);
+  render(<LanguageSwitcher current="es" label="Idioma" />);
   expect(screen.getByRole("link", { name: "ES" })).toHaveAttribute(
     "aria-current",
     "page",

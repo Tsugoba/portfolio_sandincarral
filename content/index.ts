@@ -1,12 +1,12 @@
 import type { Locale } from "@/i18n/config";
 import { en } from "./en";
 import { es } from "./es";
-import type { Contenido } from "./tipos";
+import type { Content } from "./types";
 
-const contenidos: Record<Locale, Contenido> = { es, en };
+const content: Record<Locale, Content> = { es, en };
 
-export function getContenido(lang: Locale): Contenido {
-  return contenidos[lang];
+export function getContent(locale: Locale): Content {
+  return content[locale];
 }
 
-export type { Contenido } from "./tipos";
+export type * from "./types";

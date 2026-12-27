@@ -3,25 +3,25 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { locales, type Locale } from "@/i18n/config";
-import { rutaEnIdioma } from "@/i18n/rutas";
+import { pathInLocale } from "@/i18n/routes";
 
-export function SelectorIdioma({
-  actual,
-  etiqueta,
+export function LanguageSwitcher({
+  current,
+  label,
 }: {
-  actual: Locale;
-  etiqueta: string;
+  current: Locale;
+  label: string;
 }) {
   const pathname = usePathname();
   return (
-    <nav aria-label={etiqueta}>
+    <nav aria-label={label}>
       {locales.map((locale) => (
         <Link
           key={locale}
-          href={rutaEnIdioma(pathname, locale)}
+          href={pathInLocale(pathname, locale)}
           hrefLang={locale}
           lang={locale}
-          aria-current={locale === actual ? "page" : undefined}
+          aria-current={locale === current ? "page" : undefined}
         >
           {locale.toUpperCase()}
         </Link>

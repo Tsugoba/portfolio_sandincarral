@@ -1,25 +1,25 @@
 import { notFound } from "next/navigation";
-import { getContenido } from "@/content";
+import { getContent } from "@/content";
 import { isLocale } from "@/i18n/config";
-import { ComoTrabajo } from "./secciones/ComoTrabajo";
-import { Contacto } from "./secciones/Contacto";
-import { Experiencia } from "./secciones/Experiencia";
-import { Formacion } from "./secciones/Formacion";
-import { Hero } from "./secciones/Hero";
-import { ProyectoDestacado } from "./secciones/ProyectoDestacado";
+import { Contact } from "./sections/Contact";
+import { Education } from "./sections/Education";
+import { Experience } from "./sections/Experience";
+import { FeaturedProject } from "./sections/FeaturedProject";
+import { Hero } from "./sections/Hero";
+import { HowIWork } from "./sections/HowIWork";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const c = getContenido(lang);
+  const content = getContent(lang);
   return (
     <main>
-      <Hero c={c.hero} />
-      <ProyectoDestacado c={c.proyecto} lang={lang} />
-      <Experiencia c={c.experiencia} />
-      <ComoTrabajo c={c.comoTrabajo} />
-      <Formacion c={c.formacion} />
-      <Contacto c={c.contacto} />
+      <Hero content={content.hero} />
+      <FeaturedProject content={content.project} locale={lang} />
+      <Experience content={content.experience} />
+      <HowIWork content={content.howIWork} />
+      <Education content={content.education} />
+      <Contact content={content.contact} />
     </main>
   );
 }

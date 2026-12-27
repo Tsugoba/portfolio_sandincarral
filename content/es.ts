@@ -1,145 +1,146 @@
-import type { Contenido } from "./tipos";
+import type { Content } from "./types";
 
-export const es: Contenido = {
+export const es: Content = {
   meta: {
-    titulo: "Gustavo Sandin Carral · Desarrollador Frontend",
-    descripcion:
+    title: "Gustavo Sandin Carral · Desarrollador Frontend",
+    description:
       "Desarrollador frontend con React y Next.js y más de 10 años creando software, en camino a la dirección de proyectos.",
   },
   nav: {
-    proyectos: "Proyectos",
-    experiencia: "Experiencia",
-    comoTrabajo: "Cómo trabajo",
-    contacto: "Contacto",
-    cambiarIdioma: "Idioma",
-    secciones: "Secciones",
+    projects: "Proyectos",
+    experience: "Experiencia",
+    howIWork: "Cómo trabajo",
+    contact: "Contacto",
+    language: "Idioma",
+    sections: "Secciones",
   },
   hero: {
-    saludo: "> hola, soy Gustavo Sandin Carral",
-    titular: "Desarrollo, organizo y entrego.",
-    rol: "Desarrollador Frontend · React / Next.js",
-    resumen:
+    greeting: "> hola, soy Gustavo Sandin Carral",
+    headline: "Desarrollo, organizo y entrego.",
+    role: "Desarrollador Frontend · React / Next.js",
+    summary:
       "Más de 10 años desarrollando software, de backend con Java EE a frontend con React y Next.js. Llevo las interfaces a producción con tests y, cuando un equipo se atasca, propongo un plan. Me preparo el CAPM de PMI para dar el salto a la dirección de proyectos.",
-    verProyectos: "Ver proyectos",
-    contactar: "Contactar",
-    fotoAlt: "Gustavo Sandin Carral",
+    viewProjects: "Ver proyectos",
+    contactMe: "Contactar",
+    photoAlt: "Gustavo Sandin Carral",
   },
-  proyecto: {
-    titulo: "Proyecto destacado",
-    nombre: "Koban",
-    descripcion:
+  project: {
+    title: "Proyecto destacado",
+    name: "Koban",
+    description:
       "App Android para llevar tu gestión financiera: cuentas, gastos, ingresos y transferencias. Hecha con React y Capacitor.",
-    capturaAlt:
+    screenshotAlt:
       "Pantalla de inicio de Koban: saldo total, ingresos y gastos del mes",
-    datos: [
-      { etiqueta: "Rol", valor: "Todo el producto, en solitario" },
-      { etiqueta: "Modelo", valor: "Gratuita con compras dentro de la app" },
-      { etiqueta: "Stack", valor: "React, Capacitor, Android" },
+    facts: [
+      { label: "Rol", value: "Todo el producto, en solitario" },
+      { label: "Modelo", value: "Gratuita con compras dentro de la app" },
+      { label: "Stack", value: "React, Capacitor, Android" },
     ],
-    hojaDeRuta: {
-      titulo: "Hoja de ruta",
-      fase: "fase 3 de 4",
-      pasos: [
-        { nombre: "Idea y alcance", estado: "hecho", estadoTexto: "Hecho" },
-        { nombre: "Desarrollo", estado: "hecho", estadoTexto: "Hecho" },
+    roadmap: {
+      title: "Hoja de ruta",
+      phase: "fase 3 de 4",
+      steps: [
+        { name: "Idea y alcance", status: "done", statusText: "Hecho" },
+        { name: "Desarrollo", status: "done", statusText: "Hecho" },
         {
-          nombre: "Pruebas en Google Play",
-          estado: "en-curso",
-          estadoTexto: "En curso",
+          name: "Pruebas en Google Play",
+          status: "in-progress",
+          statusText: "En curso",
         },
-        { nombre: "Publicación", estado: "proximo", estadoTexto: "Próximo" },
+        { name: "Publicación", status: "next", statusText: "Próximo" },
       ],
     },
   },
-  experiencia: {
-    titulo: "Experiencia",
-    puestos: [
+  experience: {
+    title: "Experiencia",
+    jobs: [
       {
-        fechas: "ago. 2022 – hoy",
-        puesto: "Desarrollador Frontend",
-        empresa: "Michael Page",
-        descripcion: "Con el cliente Mango, rotando entre squads de producto.",
+        dates: "ago. 2022 – hoy",
+        role: "Desarrollador Frontend",
+        company: "Michael Page",
+        description: "Con el cliente Mango, rotando entre squads de producto.",
       },
       {
-        fechas: "jul. 2020 – ago. 2022",
-        puesto: "Desarrollador Frontend",
-        empresa: "DyCare",
-        descripcion:
+        dates: "jul. 2020 – ago. 2022",
+        role: "Desarrollador Frontend",
+        company: "DyCare",
+        description:
           "Componentes y páginas en Angular para una startup de telerrehabilitación: sensores que captan el movimiento del paciente para que el fisioterapeuta compruebe si hace bien los ejercicios.",
       },
       {
-        fechas: "abr. 2015 – jun. 2020",
-        puesto: "Desarrollador Java EE",
-        empresa: "Programaria",
-        descripcion:
+        dates: "abr. 2015 – jun. 2020",
+        role: "Desarrollador Java EE",
+        company: "Programaria",
+        description:
           "Aplicaciones completas, de backend a frontend, para el Hospital del Mar de Barcelona y la Agència de Residus de Catalunya.",
       },
     ],
-    casos: [
+    cases: [
       {
-        etiqueta: "Caso destacado · Michael Page / Mango",
-        titulo: "Desbloquear un squad parado",
-        contexto:
+        label: "Caso destacado · Michael Page / Mango",
+        title: "Desbloquear un squad parado",
+        context:
           "Un squad con tareas por delante y sin un plan claro de por dónde empezar ni quién se encargaba.",
-        accion:
+        action:
           "Tomé la iniciativa y propuse un orden de trabajo. El equipo lo aceptó.",
-        resultado: "El squad se desbloqueó y sacamos la entrega adelante.",
+        result: "El squad se desbloqueó y sacamos la entrega adelante.",
       },
       {
-        etiqueta: "Caso destacado · Programaria",
-        titulo: "Formar a un compañero hasta la autonomía",
-        contexto:
+        label: "Caso destacado · Programaria",
+        title: "Formar a un compañero hasta la autonomía",
+        context:
           "Una persona del equipo tenía que empezar a desarrollar con Java EE.",
-        accion: "Me encargué de formarla en el desarrollo con Java EE.",
-        resultado:
+        action: "Me encargué de formarla en el desarrollo con Java EE.",
+        result:
           "Pasó a llevar su propio proyecto y a desarrollar lo que se le pedía de forma autónoma.",
       },
     ],
-    etiquetas: {
-      contexto: "Contexto",
-      accion: "Acción",
-      resultado: "Resultado",
+    labels: {
+      context: "Contexto",
+      action: "Acción",
+      result: "Resultado",
     },
   },
-  comoTrabajo: {
-    titulo: "Cómo trabajo",
-    archivo: "asi-entrego-un-proyecto.ts",
-    pasos: [
+  howIWork: {
+    title: "Cómo trabajo",
+    fileName: "asi-entrego-un-proyecto.ts",
+    steps: [
       "1. Entender antes de escribir código",
       "2. El equipo sabe quién hace qué",
       "3. Si algo se tuerce, aviso pronto",
       "4. Nada sale sin tests",
       "5. La IA ayuda; las decisiones son mías",
     ],
-    enlaceIA: "Así construí esta web con IA",
+    aiLink: "Así construí esta web con IA",
   },
-  formacion: {
-    titulo: "Formación",
-    estudios: [
+  education: {
+    title: "Formación",
+    studies: [
       {
-        periodo: "2011–2015",
-        nombre: "Ingeniería Informática · Universitat de Barcelona",
+        period: "2011–2015",
+        name: "Ingeniería Informática · Universitat de Barcelona",
       },
     ],
-    certificaciones: [
-      { etiqueta: "en curso", nombre: "CAPM · PMI" },
-      { etiqueta: "2024", nombre: "CAPM Exam Prep Course · PMTraining" },
-      { etiqueta: "ok", nombre: "Claude Code 101 · Claude Academy" },
+    certifications: [
+      { label: "en curso", name: "CAPM · PMI" },
+      { label: "2024", name: "CAPM Exam Prep Course · PMTraining" },
+      { label: "ok", name: "Claude Code 101 · Claude Academy" },
       {
-        etiqueta: "ok",
-        nombre: "Curso de MCP: LLMs y agentes con apps externas",
+        label: "ok",
+        name: "Curso de MCP: LLMs y agentes con apps externas",
       },
-      { etiqueta: "ok", nombre: "AI For Everyone" },
+      { label: "ok", name: "AI For Everyone" },
     ],
   },
-  contacto: {
-    titulo: "¿Tu equipo necesita a alguien que entregue?",
-    subtitulo: "Desarrollador hoy, con la vista puesta en liderar proyectos.",
+  contact: {
+    title: "¿Tu equipo necesita a alguien que entregue?",
+    subtitle: "Desarrollador hoy, con la vista puesta en liderar proyectos.",
     email: "gustavo@sandincarral.es",
-    enlaces: [
-      { etiqueta: "LinkedIn", href: "https://www.linkedin.com/in/gsandin" },
-      { etiqueta: "GitHub", href: "https://github.com/Tsugoba" },
-      { etiqueta: "CV (PDF)", href: "/cv/CV-Gustavo-Sandin-Carral-ES.pdf" },
+    links: [
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/gsandin" },
+      { label: "GitHub", href: "https://github.com/Tsugoba" },
+      { label: "CV (PDF)", href: "/cv/CV-Gustavo-Sandin-Carral-ES.pdf" },
     ],
   },
+  notFound: { title: "Página no encontrada", backHome: "Volver al inicio" },
 };

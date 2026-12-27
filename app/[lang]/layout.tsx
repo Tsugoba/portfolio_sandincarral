@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getContenido } from "@/content";
+import { getContent } from "@/content";
 import { isLocale, locales, type Locale } from "@/i18n/config";
-import { SelectorIdioma } from "./SelectorIdioma";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import "../globals.css";
 
-async function idiomaDe(params: Promise<{ lang: string }>): Promise<Locale> {
+async function localeFrom(params: Promise<{ lang: string }>): Promise<Locale> {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return lang;
@@ -18,10 +18,10 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: LayoutProps<"/[lang]">): Promise<Metadata> {
-  const { meta } = getContenido(await idiomaDe(params));
+  const { meta } = getContent(await localeFrom(params));
   return {
-    title: meta.titulo,
-    description: meta.descripcion,
+    title: meta.title,
+    description: meta.description,
     alternates: { languages: { es: "/es", en: "/en" } },
   };
 }
@@ -30,19 +30,19 @@ export default async function RootLayout({
   children,
   params,
 }: LayoutProps<"/[lang]">) {
-  const lang = await idiomaDe(params);
-  const { nav } = getContenido(lang);
+  const lang = await localeFrom(params);
+  const { nav } = getContent(lang);
   return (
     <html lang={lang}>
       <body>
         <header>
-          <nav aria-label={nav.secciones}>
-            <a href={`/${lang}#proyectos`}>{nav.proyectos}</a>{" "}
-            <a href={`/${lang}#experiencia`}>{nav.experiencia}</a>{" "}
-            <a href={`/${lang}#como-trabajo`}>{nav.comoTrabajo}</a>{" "}
-            <a href={`/${lang}#contacto`}>{nav.contacto}</a>
+          <nav aria-label={nav.sections}>
+            <a href={`/${lang}#proyectos`}>{nav.projects}</a>{" "}
+            <a href={`/${lang}#experiencia`}>{nav.experience}</a>{" "}
+            <a href={`/${lang}#como-trabajo`}>{nav.howIWork}</a>{" "}
+            <a href={`/${lang}#contacto`}>{nav.contact}</a>
           </nav>
-          <SelectorIdioma actual={lang} etiqueta={nav.cambiarIdioma} />
+          <LanguageSwitcher current={lang} label={nav.language} />
         </header>
         {children}
       </body>
