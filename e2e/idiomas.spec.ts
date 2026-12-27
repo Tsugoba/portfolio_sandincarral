@@ -58,3 +58,16 @@ test("cambiar de idioma", async ({ page }) => {
   await expect(page).toHaveURL(/\/en$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
+
+test("cambiar de idioma conserva la sección", async ({ page }) => {
+  await page.goto("/es#experiencia");
+  await page.getByRole("link", { name: "EN", exact: true }).click();
+  await expect(page).toHaveURL(/\/en#experiencia$/);
+});
+
+test("sin ancla, el cambio de idioma no añade #", async ({ page }) => {
+  await page.goto("/es");
+  await expect(
+    page.getByRole("link", { name: "EN", exact: true }),
+  ).toHaveAttribute("href", "/en");
+});

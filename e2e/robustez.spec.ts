@@ -3,7 +3,11 @@ import { expect, test } from "@playwright/test";
 test("una ruta con punto que no es un archivo da 404, no 500", async ({
   request,
 }) => {
-  for (const ruta of ["/robots.txt", "/noexiste.txt", "/sitemap.xml"]) {
+  for (const ruta of [
+    "/noexiste.txt",
+    "/es/noexiste.xml",
+    "/cv/noexiste.pdf",
+  ]) {
     const res = await request.get(ruta, { maxRedirects: 0 });
     expect(res.status(), ruta).toBe(404);
   }
@@ -60,4 +64,16 @@ test("el 404 de /es solo muestra español", async ({ page }) => {
     page.getByRole("heading", { level: 1, name: "Página no encontrada" }),
   ).toBeVisible();
   await expect(page.getByText("Page not found")).toBeHidden();
+});
+
+test("el idioma en mayúsculas lleva a la versión en minúsculas", async ({
+  page,
+}) => {
+  await page.goto("/EN");
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+  const res = await page.goto("/Es/x");
+  await expect(page).toHaveURL(/\/es\/x$/);
+  expect(res?.status()).toBe(404);
 });

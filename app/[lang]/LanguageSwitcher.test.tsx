@@ -2,7 +2,10 @@ import { render, screen } from "@testing-library/react";
 import { vi } from "vitest";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/es/proyectos" }));
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/es/proyectos",
+  useRouter: () => ({ push: vi.fn() }),
+}));
 
 test("enlaza a la misma página en el otro idioma", () => {
   render(<LanguageSwitcher current="es" label="Idioma" />);
