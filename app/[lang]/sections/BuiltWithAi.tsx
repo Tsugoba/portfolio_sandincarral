@@ -22,7 +22,7 @@ export function BuiltWithAi({ content }: { content: BuiltWithAiContent }) {
   const [revealed, setRevealed] = useState(false);
   const taps = useRef<number[]>([]);
 
-  // En móvil, sin teclado: tocar la tarjeta con el ritmo tan · tan · ta-tan · tan.
+  // En móvil, sin teclado: tocar la tarjeta con el ritmo tan · tan · tan · ta-tan.
   const onPointerDown = (event: PointerEvent<HTMLElement>) => {
     if (revealed || (event.target as HTMLElement).closest("a, button")) return;
     taps.current = [

@@ -90,11 +90,11 @@ test.describe("easter egg en móvil", () => {
     }
   };
 
-  test("el ritmo tan · tan · ta-tan · tan sobre la tarjeta muestra el robot", async ({
+  test("el ritmo tan · tan · tan · ta-tan sobre la tarjeta muestra el robot", async ({
     page,
   }) => {
     await page.goto("/es");
-    await tapRhythm(page, [550, 550, 200, 550]);
+    await tapRhythm(page, [550, 550, 550, 200]);
     await expect(page.locator("[data-robot]")).toBeVisible();
   });
 

@@ -1,7 +1,7 @@
 export type Beat = "short" | "long";
 
-/** Ritmo secreto del easter egg: tan · tan · ta-tan · tan. */
-export const SECRET_RHYTHM: Beat[] = ["long", "long", "short", "long"];
+/** Ritmo secreto del easter egg: tan · tan · tan · ta-tan. */
+export const SECRET_RHYTHM: Beat[] = ["long", "long", "long", "short"];
 
 const MIN_GAP_MS = 60;
 const MAX_GAP_MS = 1200;
