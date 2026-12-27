@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
+import { getContenido } from "@/content";
 import { locales, type Locale } from "@/i18n/config";
 import "../globals.css";
-
-const titulos: Record<Locale, string> = {
-  es: "Gustavo Sandin Carral · Desarrollador Frontend",
-  en: "Gustavo Sandin Carral · Frontend Developer",
-};
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -14,9 +10,10 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: LayoutProps<"/[lang]">): Promise<Metadata> {
-  const { lang } = await params;
+  const { meta } = getContenido((await params).lang as Locale);
   return {
-    title: titulos[lang as Locale],
+    title: meta.titulo,
+    description: meta.descripcion,
     alternates: { languages: { es: "/es", en: "/en" } },
   };
 }

@@ -39,3 +39,20 @@ test("una ruta inexistente muestra la página 404", async ({ page }) => {
     page.getByRole("link", { name: "Volver al inicio" }),
   ).toHaveAttribute("href", "/es");
 });
+
+test("en /en se ve el contenido en inglés y su captura", async ({ page }) => {
+  await page.goto("/en");
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Featured project" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("img", { name: /Koban home screen/ }),
+  ).toHaveAttribute("src", /koban-home-en\.png/);
+});
+
+test("en /es la captura es la española", async ({ page }) => {
+  await page.goto("/es");
+  await expect(
+    page.getByRole("img", { name: /Pantalla de inicio de Koban/ }),
+  ).toHaveAttribute("src", /koban-inicio-es\.png/);
+});
