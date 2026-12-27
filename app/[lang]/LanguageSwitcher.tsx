@@ -28,7 +28,13 @@ export function LanguageSwitcher({
             // El ancla (#experiencia…) no llega a usePathname y Next la cambia
             // sin evento hashchange: se lee al pulsar para no sacarte de la sección.
             const { hash } = window.location;
-            if (!hash) return;
+            const opensElsewhere =
+              event.metaKey ||
+              event.ctrlKey ||
+              event.shiftKey ||
+              event.altKey ||
+              event.button !== 0;
+            if (!hash || opensElsewhere) return;
             event.preventDefault();
             router.push(pathInLocale(pathname, locale) + hash);
           }}

@@ -83,7 +83,7 @@ Trabajé en cinco fases cortas (preparación, base, idiomas y contenido, diseño
 
 **Qué garantizan los tests**
 
-Cada push pasa por lint, tipos, tests unitarios (Vitest) y tests e2e (Playwright) contra el build de producción, incluidas comprobaciones de accesibilidad con axe. Si falta una traducción, el proyecto no compila. Nada llega a `main` con el CI en rojo.
+Cada pull request y cada push a `main` pasan por lint, tipos, tests unitarios (Vitest) y tests e2e (Playwright) contra el build de producción, incluidas comprobaciones de accesibilidad con axe. Si falta una traducción, el proyecto no compila. No mergeo una pull request con el CI en rojo.
 
 ## Documentación del proyecto
 

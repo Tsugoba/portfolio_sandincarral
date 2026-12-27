@@ -71,3 +71,19 @@ test("sin ancla, el cambio de idioma no añade #", async ({ page }) => {
     page.getByRole("link", { name: "EN", exact: true }),
   ).toHaveAttribute("href", "/en");
 });
+
+test("Ctrl/Cmd-clic en el otro idioma lo abre en otra pestaña", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/es#experiencia");
+  const [newPage] = await Promise.all([
+    context.waitForEvent("page"),
+    page
+      .getByRole("link", { name: "EN", exact: true })
+      .click({ modifiers: ["ControlOrMeta"] }),
+  ]);
+  await newPage.waitForLoadState();
+  expect(new URL(newPage.url()).pathname).toBe("/en");
+  await expect(page).toHaveURL(/\/es#experiencia$/);
+});
