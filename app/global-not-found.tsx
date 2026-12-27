@@ -5,35 +5,52 @@ import { defaultLocale, locales } from "@/i18n/config";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: locales.map((locale) => getContent(locale).notFound.title).join(" · "),
+  title: getContent(defaultLocale).notFound.title,
   robots: { index: false },
 };
 
-// Página 404 única para toda la web. Se sirve como HTML estático (no depende
-// de JavaScript) y muestra todos los idiomas porque no conoce el de la ruta pedida.
+const titles = Object.fromEntries(
+  locales.map((locale) => [locale, getContent(locale).notFound.title]),
+);
+
+// La página es estática y no conoce la ruta pedida, así que lleva un bloque por
+// idioma. Este script elige el idioma por la URL antes de pintar y oculta el resto.
+// Sin JavaScript se ven todos los bloques, que es un plan B aceptable.
+const chooseLocale = `(function () {
+  var titles = ${JSON.stringify(titles)};
+  var locale = location.pathname.split("/")[1];
+  if (!titles[locale]) locale = ${JSON.stringify(defaultLocale)};
+  var html = document.documentElement;
+  html.lang = locale;
+  html.setAttribute("data-locale", locale);
+  document.title = titles[locale];
+})();`;
+
+const hideOtherLocales = locales
+  .map(
+    (locale) =>
+      `html[data-locale="${locale}"] [data-locale-block]:not([data-locale-block="${locale}"]) { display: none; }`,
+  )
+  .join("\n");
+
 export default function GlobalNotFound() {
-  const [main, ...others] = [
-    defaultLocale,
-    ...locales.filter((locale) => locale !== defaultLocale),
-  ];
-  const mainText = getContent(main).notFound;
   return (
-    <html lang={main}>
+    <html lang={defaultLocale}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: chooseLocale }} />
+        <style>{hideOtherLocales}</style>
+      </head>
       <body>
         <main>
-          <h1>{mainText.title}</h1>
-          <p>
-            <Link href={`/${main}`}>{mainText.backHome}</Link>
-          </p>
-          {others.map((locale) => {
+          {locales.map((locale) => {
             const text = getContent(locale).notFound;
             return (
-              <div key={locale} lang={locale}>
-                <p>{text.title}</p>
+              <section key={locale} lang={locale} data-locale-block={locale}>
+                <h1>{text.title}</h1>
                 <p>
                   <Link href={`/${locale}`}>{text.backHome}</Link>
                 </p>
-              </div>
+              </section>
             );
           })}
         </main>
