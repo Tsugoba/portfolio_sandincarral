@@ -1,5 +1,6 @@
+import { notFound } from "next/navigation";
 import { getContenido } from "@/content";
-import { type Locale } from "@/i18n/config";
+import { isLocale } from "@/i18n/config";
 import { ComoTrabajo } from "./secciones/ComoTrabajo";
 import { Contacto } from "./secciones/Contacto";
 import { Experiencia } from "./secciones/Experiencia";
@@ -8,7 +9,8 @@ import { Hero } from "./secciones/Hero";
 import { ProyectoDestacado } from "./secciones/ProyectoDestacado";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
-  const lang = (await params).lang as Locale;
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
   const c = getContenido(lang);
   return (
     <main>

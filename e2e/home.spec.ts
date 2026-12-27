@@ -16,7 +16,11 @@ test("el documento está en español", async ({ page }) => {
 });
 
 test.describe("en móvil", () => {
-  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  test.use({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
 
   test("no hay scroll horizontal", async ({ page }) => {
     await page.goto("/es");

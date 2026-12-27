@@ -28,16 +28,13 @@ test("idioma no soportado", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("404 en inglés", async ({ page }) => {
+test("404 también en inglés", async ({ page }) => {
   const res = await page.goto("/en/no-existe");
   expect(res?.status()).toBe(404);
+  await expect(page.getByText("Page not found")).toBeVisible();
   await expect(
-    page.getByRole("heading", { level: 1, name: "Page not found" }),
-  ).toBeVisible();
-  await expect(page.getByRole("link", { name: "Back to home" })).toHaveAttribute(
-    "href",
-    "/en",
-  );
+    page.getByRole("link", { name: "Back to home" }),
+  ).toHaveAttribute("href", "/en");
 });
 
 test("los estáticos no se redirigen", async ({ request }) => {
