@@ -122,11 +122,8 @@ export const es: Content = {
       "Construí esta web con Claude Code: la IA escribió buena parte del código y yo decidí el diseño, revisé cada fase y aprobé cada cambio.",
     cta: "Cómo construí esta web con IA",
     consoleHint: "¿Curioseando el código? Escribe «claude» en la página.",
-    easterEgg: [
-      "$ claude --whoami",
-      "Mi compañero de pair programming en esta web.",
-      "Las decisiones, mías.",
-    ],
+    easterEgg:
+      "¡Hola! Soy el compañero de pair programming de esta web. Las decisiones, eso sí, son de Gustavo.",
   },
   education: {
     title: "Formación",

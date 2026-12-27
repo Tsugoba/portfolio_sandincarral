@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import type { BuiltWithAiContent } from "@/content";
-import { TypedLines, type CodeLine } from "../code/TypedLines";
-import { CodeWindow } from "../code/CodeWindow";
+import { TypedLines } from "../code/TypedLines";
+import { PixelRobot } from "./PixelRobot";
 import styles from "./BuiltWithAi.module.css";
 
 const REPO_README = "https://github.com/Tsugoba/portfolio_sandincarral#readme";
@@ -14,17 +14,6 @@ function isTypingField(target: EventTarget | null) {
     target instanceof HTMLElement &&
     (target.isContentEditable ||
       ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
-  );
-}
-
-function easterEggLines(lines: string[]): CodeLine[] {
-  return lines.map((line) =>
-    line.startsWith("$ ")
-      ? [
-          { text: "$", kind: "prompt", decorative: true },
-          { text: line.slice(1) },
-        ]
-      : [{ text: line, kind: "comment" }],
   );
 }
 
@@ -59,13 +48,15 @@ export function BuiltWithAi({ content }: { content: BuiltWithAiContent }) {
       <div aria-live="polite" data-easter-egg="">
         {revealed ? (
           <div className={styles.egg}>
-            <CodeWindow title="claude">
+            <PixelRobot />
+            <p className={styles.bubble}>
               <TypedLines
+                inline
                 trigger="load"
-                duration={1400}
-                lines={easterEggLines(content.easterEgg)}
+                duration={1600}
+                lines={[[{ text: content.easterEgg }]]}
               />
-            </CodeWindow>
+            </p>
           </div>
         ) : null}
       </div>

@@ -117,11 +117,8 @@ export const en: Content = {
       "I built this site with Claude Code: the AI wrote much of the code, while I made the design decisions, reviewed every phase and approved every change.",
     cta: "How I built this site with AI",
     consoleHint: "Poking around the code? Type “claude” anywhere on the page.",
-    easterEgg: [
-      "$ claude --whoami",
-      "My pair programmer on this site.",
-      "The decisions are mine.",
-    ],
+    easterEgg:
+      "Hi! I'm the pair programmer behind this site. The decisions, though, are Gustavo's.",
   },
   education: {
     title: "Education",

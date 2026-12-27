@@ -48,27 +48,16 @@ test("el enlace a cómo se hizo la web está en su propia tarjeta junto a Formac
   ).toBeVisible();
 });
 
-test("easter egg: escribir «claude» muestra la terminal de Claude", async ({
+test("easter egg: escribir «claude» muestra el robot con su mensaje", async ({
   page,
 }) => {
   await page.goto("/en");
-  await expect(page.getByText("My pair programmer on this site.")).toHaveCount(
-    0,
-  );
+  const message = "I'm the pair programmer behind this site.";
+  await expect(page.locator("[data-robot]")).toHaveCount(0);
   await page.locator("body").click({ position: { x: 5, y: 400 } });
   await page.keyboard.type("claude");
-  await expect(
-    page
-      .getByText("My pair programmer on this site.", { exact: false })
-      .first(),
-  ).toBeAttached();
-  await expect(
-    page
-      .locator(
-        "[data-easter-egg] [data-started], [data-easter-egg] [data-typed]",
-      )
-      .first(),
-  ).toBeVisible();
+  await expect(page.locator("[data-robot]")).toBeVisible();
+  await expect(page.locator("[data-easter-egg]")).toContainText(message);
 });
 
 test("la consola da una pista a quien curiosea el código", async ({ page }) => {
