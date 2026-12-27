@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getContent } from "@/content";
-import { isLocale, locales, type Locale } from "@/i18n/config";
+import { defaultLocale, isLocale, locales, type Locale } from "@/i18n/config";
+import { ogLocale, siteName, siteUrl } from "@/lib/site";
 import { themeScript } from "../theme-script";
 import { Header } from "./Header";
 import "../globals.css";
@@ -19,11 +20,25 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: LayoutProps<"/[lang]">): Promise<Metadata> {
-  const { meta } = getContent(await localeFrom(params));
+  const lang = await localeFrom(params);
+  const { meta } = getContent(lang);
   return {
+    metadataBase: new URL(siteUrl),
     title: meta.title,
     description: meta.description,
-    alternates: { languages: { es: "/es", en: "/en" } },
+    alternates: {
+      canonical: `/${lang}`,
+      languages: { es: "/es", en: "/en", "x-default": `/${defaultLocale}` },
+    },
+    openGraph: {
+      type: "website",
+      url: `/${lang}`,
+      siteName,
+      locale: ogLocale[lang],
+      title: meta.title,
+      description: meta.description,
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 
