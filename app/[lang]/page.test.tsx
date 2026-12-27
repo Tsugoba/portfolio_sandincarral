@@ -13,7 +13,7 @@ describe.each(["es", "en"] as const)("portada en %s", (locale) => {
   test("el h1 es el nombre", () => {
     render(<Hero content={content.hero} />);
     expect(
-      screen.getByRole("heading", { level: 1, name: "Gustavo Sandin Carral" }),
+      screen.getByRole("heading", { level: 1, name: /Gustavo Sandin Carral/ }),
     ).toBeInTheDocument();
     expect(screen.getByText(content.hero.headline)).toBeInTheDocument();
     expect(

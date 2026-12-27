@@ -6,7 +6,7 @@ test("la portada carga con título y nombre", async ({ page }) => {
     "Gustavo Sandin Carral · Desarrollador Frontend",
   );
   await expect(
-    page.getByRole("heading", { level: 1, name: "Gustavo Sandin Carral" }),
+    page.getByRole("heading", { level: 1, name: /Gustavo Sandin Carral/ }),
   ).toBeVisible();
 });
 

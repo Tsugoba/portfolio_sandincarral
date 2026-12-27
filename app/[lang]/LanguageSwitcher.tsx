@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { locales, type Locale } from "@/i18n/config";
 import { pathInLocale } from "@/i18n/routes";
+import styles from "./LanguageSwitcher.module.css";
 
 export function LanguageSwitcher({
   current,
@@ -14,7 +15,7 @@ export function LanguageSwitcher({
 }) {
   const pathname = usePathname();
   return (
-    <nav aria-label={label}>
+    <nav className={styles.switcher} aria-label={label}>
       {locales.map((locale) => (
         <Link
           key={locale}
