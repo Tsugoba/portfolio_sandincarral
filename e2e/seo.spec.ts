@@ -16,12 +16,12 @@ for (const locale of locales) {
     expect(await attr(page, 'link[rel="canonical"]', "href")).toBe(
       `${site}/${locale}`,
     );
-    expect(await attr(page, 'link[rel="alternate"][hreflang="es"]', "href")).toBe(
-      `${site}/es`,
-    );
-    expect(await attr(page, 'link[rel="alternate"][hreflang="en"]', "href")).toBe(
-      `${site}/en`,
-    );
+    expect(
+      await attr(page, 'link[rel="alternate"][hreflang="es"]', "href"),
+    ).toBe(`${site}/es`);
+    expect(
+      await attr(page, 'link[rel="alternate"][hreflang="en"]', "href"),
+    ).toBe(`${site}/en`);
     expect(
       await attr(page, 'link[rel="alternate"][hreflang="x-default"]', "href"),
     ).toBe(`${site}/es`);
@@ -38,3 +38,14 @@ for (const locale of locales) {
     );
   });
 }
+
+test("robots.txt y sitemap.xml se sirven", async ({ request }) => {
+  const robots = await request.get("/robots.txt");
+  expect(robots.status()).toBe(200);
+  expect(await robots.text()).toContain(`Sitemap: ${site}/sitemap.xml`);
+
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.status()).toBe(200);
+  expect(sitemap.headers()["content-type"]).toContain("xml");
+  expect(await sitemap.text()).toContain(`${site}/en`);
+});
