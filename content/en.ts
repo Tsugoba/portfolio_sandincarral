@@ -19,7 +19,7 @@ export const en: Content = {
     headline: "I build, organise and deliver.",
     role: "Frontend Developer · React / Next.js",
     summary:
-      "Over 10 years building software, from Java EE back ends to React and Next.js front ends. I take interfaces to production with tests and, when a team gets stuck, I propose a plan. I'm preparing PMI's CAPM to move into project leadership.",
+      "Over 10 years building software, from Java EE back ends to React and Next.js front ends. I take interfaces to production with tests and, when a team gets stuck, I propose a plan. I'm studying for PMI's CAPM certification to move into project leadership.",
     viewProjects: "See projects",
     contactMe: "Get in touch",
     photoAlt: "Gustavo Sandin Carral",
@@ -83,11 +83,11 @@ export const en: Content = {
           "A squad with work ahead and no clear plan for where to start or who would take each task.",
         action:
           "I took the initiative and proposed an order of work. The team agreed.",
-        result: "The squad got moving again and we shipped the delivery.",
+        result: "The squad got moving again and we shipped on time.",
       },
       {
         label: "Featured case · Programaria",
-        title: "Training a colleague to autonomy",
+        title: "Training a colleague to work independently",
         context: "A team member had to start developing with Java EE.",
         action: "I took charge of training them in Java EE development.",
         result:
