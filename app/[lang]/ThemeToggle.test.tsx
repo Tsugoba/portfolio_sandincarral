@@ -21,6 +21,6 @@ test("al pulsar cambia a claro y lo recuerda", async () => {
   expect(document.documentElement.dataset.theme).toBe("light");
   expect(localStorage.getItem("theme")).toBe("light");
   expect(
-    screen.getByRole("button", { name: "Modo oscuro" }),
+    await screen.findByRole("button", { name: "Modo oscuro" }),
   ).toBeInTheDocument();
 });
