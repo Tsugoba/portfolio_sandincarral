@@ -13,6 +13,8 @@ export const es: Content = {
     contact: "Contacto",
     language: "Idioma",
     sections: "Secciones",
+    themeToLight: "Modo claro",
+    themeToDark: "Modo oscuro",
   },
   hero: {
     greeting: "> hola, soy Gustavo Sandin Carral",

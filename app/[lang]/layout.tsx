@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getContent } from "@/content";
 import { isLocale, locales, type Locale } from "@/i18n/config";
+import { themeScript } from "../theme-script";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { ThemeToggle } from "./ThemeToggle";
 import "../globals.css";
 
 async function localeFrom(params: Promise<{ lang: string }>): Promise<Locale> {
@@ -33,7 +35,10 @@ export default async function RootLayout({
   const lang = await localeFrom(params);
   const { nav } = getContent(lang);
   return (
-    <html lang={lang}>
+    <html lang={lang} data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <header>
           <nav aria-label={nav.sections}>
@@ -43,6 +48,9 @@ export default async function RootLayout({
             <a href={`/${lang}#contacto`}>{nav.contact}</a>
           </nav>
           <LanguageSwitcher current={lang} label={nav.language} />
+          <ThemeToggle
+            labels={{ toLight: nav.themeToLight, toDark: nav.themeToDark }}
+          />
         </header>
         {children}
       </body>
