@@ -25,15 +25,15 @@ La web queda en http://localhost:3000.
 
 ## Scripts
 
-| Script | Qué hace |
-| --- | --- |
-| `npm run dev` | Servidor de desarrollo |
-| `npm run build` | Build de producción |
-| `npm run start` | Sirve el build de producción |
-| `npm run lint` | ESLint sobre todo el proyecto (cualquier aviso cuenta como error) |
-| `npm run typecheck` | Genera los tipos de rutas de Next y comprueba TypeScript |
-| `npm test` | Tests unitarios con Vitest |
-| `npm run test:e2e` | Tests e2e con Playwright contra el build de producción |
+| Script              | Qué hace                                                          |
+| ------------------- | ----------------------------------------------------------------- |
+| `npm run dev`       | Servidor de desarrollo                                            |
+| `npm run build`     | Build de producción                                               |
+| `npm run start`     | Sirve el build de producción                                      |
+| `npm run lint`      | ESLint sobre todo el proyecto (cualquier aviso cuenta como error) |
+| `npm run typecheck` | Genera los tipos de rutas de Next y comprueba TypeScript          |
+| `npm test`          | Tests unitarios con Vitest                                        |
+| `npm run test:e2e`  | Tests e2e con Playwright contra el build de producción            |
 
 ## Idiomas y contenido
 
@@ -45,9 +45,45 @@ La web está en español (`/es`, por defecto) e inglés (`/en`).
 - **Código en inglés:** componentes, tipos, funciones y campos van en inglés; los textos visibles y los nombres de los tests, en español.
 - **Imágenes y CV:** en `public/` (foto, capturas de Koban por idioma) y `public/cv/` (CV en PDF por idioma).
 
+## Despliegue
+
+La web está en [Vercel](https://vercel.com): cada merge a `main` publica en producción y cada pull request tiene su propia vista previa. El dominio `sandincarral.es` sigue registrado en DonDominio; solo sus registros web (`A` de la raíz y `CNAME` de `www`) apuntan a Vercel, y `www` redirige a la raíz.
+
+## SEO
+
+- Cada idioma declara su URL canónica y su alternativa (`hreflang`, con `x-default` en español).
+- `robots.txt` y `sitemap.xml` se generan con las convenciones de metadatos de Next.js (`app/robots.ts`, `app/sitemap.ts`).
+- La imagen para compartir en redes se genera por idioma (`app/[lang]/opengraph-image.tsx`).
+- Rendimiento y accesibilidad medidos con Lighthouse: [`docs/superpowers/reports/`](docs/superpowers/reports/).
+
 ## Integración continua
 
-Cada push ejecuta en GitHub Actions: `npm ci` → lint → tipos → tests unitarios → tests e2e. Si algo falla, el pipeline se pone en rojo y se adjunta el informe de Playwright.
+Cada push a `main` y cada pull request ejecutan en GitHub Actions: `npm ci` → lint → tipos → tests unitarios → tests e2e. Si algo falla, el pipeline se pone en rojo y se adjunta el informe de Playwright.
+
+## Cómo construí esta web con IA
+
+Esta web la construí con Claude como compañero de programación. La IA escribió casi todo el código; yo decidí qué se hacía, cómo y cuándo estaba terminado.
+
+**Cómo nos repartimos el trabajo**
+
+- **Solo yo:** los hechos y el tono de mi experiencia, el alcance, el estilo visual, qué empresas nombrar, las cuentas (GitHub, Vercel, dominio) y la publicación.
+- **La IA propone, yo decido:** arquitectura, estructura de carpetas, textos a partir de mis notas y traducción al inglés.
+- **La IA hace, yo reviso:** configuración, componentes, maquetación, tests y revisiones de accesibilidad, rendimiento y SEO.
+
+**El ciclo de cada fase**
+
+Trabajé en cinco fases cortas (preparación, base, idiomas y contenido, diseño, calidad y publicación). Cada una seguía el mismo ciclo: plan escrito → lo apruebo → rama nueva → código con tests primero → revisión independiente de toda la rama → pull request → la reviso, pruebo en local y la mergeo. Los planes están en [`docs/superpowers/plans/`](docs/superpowers/plans/).
+
+**Decisiones que tomé por el camino**
+
+- De tres propuestas de diseño, descarté la que era un CV encubierto y me quedé con el «tablero de proyecto», que enseña cómo trabajo y no solo qué he hecho.
+- Pedí que todo el código fuera en inglés y que el tipo del contenido se dividiera por secciones, aunque ya funcionaba: así se lee mejor.
+- Corregí datos que no eran ciertos antes de que llegaran a la web y reescribí los textos hasta que sonaron a mí.
+- Probé cada fase en mi máquina; por ejemplo, la página 404 mostraba los dos idiomas a la vez y el ritmo del easter egg no era el que yo quería.
+
+**Qué garantizan los tests**
+
+Cada push pasa por lint, tipos, tests unitarios (Vitest) y tests e2e (Playwright) contra el build de producción, incluidas comprobaciones de accesibilidad con axe. Si falta una traducción, el proyecto no compila. Nada llega a `main` con el CI en rojo.
 
 ## Documentación del proyecto
 
