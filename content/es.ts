@@ -1,0 +1,146 @@
+import type { Content } from "./types";
+
+export const es: Content = {
+  meta: {
+    title: "Gustavo Sandin Carral · Desarrollador Frontend",
+    description:
+      "Desarrollador frontend con React y Next.js y más de 10 años creando software, en camino a la dirección de proyectos.",
+  },
+  nav: {
+    projects: "Proyectos",
+    experience: "Experiencia",
+    howIWork: "Cómo trabajo",
+    contact: "Contacto",
+    language: "Idioma",
+    sections: "Secciones",
+  },
+  hero: {
+    greeting: "> hola, soy Gustavo Sandin Carral",
+    headline: "Desarrollo, organizo y entrego.",
+    role: "Desarrollador Frontend · React / Next.js",
+    summary:
+      "Más de 10 años desarrollando software, de backend con Java EE a frontend con React y Next.js. Llevo las interfaces a producción con tests y, cuando un equipo se atasca, propongo un plan. Me preparo el CAPM de PMI para dar el salto a la dirección de proyectos.",
+    viewProjects: "Ver proyectos",
+    contactMe: "Contactar",
+    photoAlt: "Gustavo Sandin Carral",
+  },
+  project: {
+    title: "Proyecto destacado",
+    name: "Koban",
+    description:
+      "App Android para llevar tu gestión financiera: cuentas, gastos, ingresos y transferencias. Hecha con React y Capacitor.",
+    screenshotAlt:
+      "Pantalla de inicio de Koban: saldo total, ingresos y gastos del mes",
+    facts: [
+      { label: "Rol", value: "Todo el producto, en solitario" },
+      { label: "Modelo", value: "Gratuita con compras dentro de la app" },
+      { label: "Stack", value: "React, Capacitor, Android" },
+    ],
+    roadmap: {
+      title: "Hoja de ruta",
+      phase: "fase 3 de 4",
+      steps: [
+        { name: "Idea y alcance", status: "done", statusText: "Hecho" },
+        { name: "Desarrollo", status: "done", statusText: "Hecho" },
+        {
+          name: "Pruebas en Google Play",
+          status: "in-progress",
+          statusText: "En curso",
+        },
+        { name: "Publicación", status: "next", statusText: "Próximo" },
+      ],
+    },
+  },
+  experience: {
+    title: "Experiencia",
+    jobs: [
+      {
+        dates: "ago. 2022 – hoy",
+        role: "Desarrollador Frontend",
+        company: "Michael Page",
+        description: "Con el cliente Mango, rotando entre squads de producto.",
+      },
+      {
+        dates: "jul. 2020 – ago. 2022",
+        role: "Desarrollador Frontend",
+        company: "DyCare",
+        description:
+          "Componentes y páginas en Angular para una startup de telerrehabilitación: sensores que captan el movimiento del paciente para que el fisioterapeuta compruebe si hace bien los ejercicios.",
+      },
+      {
+        dates: "abr. 2015 – jun. 2020",
+        role: "Desarrollador Java EE",
+        company: "Programaria",
+        description:
+          "Aplicaciones completas, de backend a frontend, para el Hospital del Mar de Barcelona y la Agència de Residus de Catalunya.",
+      },
+    ],
+    cases: [
+      {
+        label: "Caso destacado · Michael Page / Mango",
+        title: "Desbloquear un squad parado",
+        context:
+          "Un squad con tareas por delante y sin un plan claro de por dónde empezar ni quién se encargaba.",
+        action:
+          "Tomé la iniciativa y propuse un orden de trabajo. El equipo lo aceptó.",
+        result: "El squad se desbloqueó y sacamos la entrega adelante.",
+      },
+      {
+        label: "Caso destacado · Programaria",
+        title: "Formar a un compañero hasta la autonomía",
+        context:
+          "Una persona del equipo tenía que empezar a desarrollar con Java EE.",
+        action: "Me encargué de formarla en el desarrollo con Java EE.",
+        result:
+          "Pasó a llevar su propio proyecto y a desarrollar lo que se le pedía de forma autónoma.",
+      },
+    ],
+    labels: {
+      context: "Contexto",
+      action: "Acción",
+      result: "Resultado",
+    },
+  },
+  howIWork: {
+    title: "Cómo trabajo",
+    fileName: "asi-entrego-un-proyecto.ts",
+    steps: [
+      "1. Entender antes de escribir código",
+      "2. El equipo sabe quién hace qué",
+      "3. Si algo se tuerce, aviso pronto",
+      "4. Nada sale sin tests",
+      "5. La IA ayuda; las decisiones son mías",
+    ],
+    aiLink: "Así construí esta web con IA",
+  },
+  education: {
+    title: "Formación",
+    studies: [
+      {
+        period: "2011–2015",
+        name: "Ingeniería Informática · Universitat de Barcelona",
+      },
+    ],
+    certifications: [
+      { label: "en curso", name: "CAPM · PMI" },
+      { label: "2024", name: "CAPM Exam Prep Course · PMTraining" },
+      { label: "ok", name: "Claude Code 101 · Claude Academy" },
+      {
+        label: "ok",
+        name: "Curso de MCP: LLMs y agentes con apps externas",
+      },
+      { label: "ok", name: "AI For Everyone" },
+    ],
+  },
+  contact: {
+    title: "¿Tu equipo necesita a alguien que entregue?",
+    subtitle: "Desarrollador hoy, con la vista puesta en liderar proyectos.",
+    email: "gustavo@sandincarral.es",
+    links: [
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/gsandin" },
+      { label: "GitHub", href: "https://github.com/Tsugoba" },
+      { label: "CV (PDF)", href: "/cv/CV-Gustavo-Sandin-Carral-ES.pdf" },
+    ],
+  },
+  notFound: { title: "Página no encontrada", backHome: "Volver al inicio" },
+};

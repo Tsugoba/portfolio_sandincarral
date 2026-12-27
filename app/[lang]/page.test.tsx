@@ -1,0 +1,78 @@
+import { render, screen, within } from "@testing-library/react";
+import { getContent } from "@/content";
+import { Contact } from "./sections/Contact";
+import { Education } from "./sections/Education";
+import { Experience } from "./sections/Experience";
+import { FeaturedProject } from "./sections/FeaturedProject";
+import { Hero } from "./sections/Hero";
+import { HowIWork } from "./sections/HowIWork";
+
+describe.each(["es", "en"] as const)("portada en %s", (locale) => {
+  const content = getContent(locale);
+
+  test("el h1 es el nombre", () => {
+    render(<Hero content={content.hero} />);
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Gustavo Sandin Carral" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(content.hero.headline)).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: content.hero.photoAlt }),
+    ).toBeInTheDocument();
+  });
+
+  test("proyecto destacado con captura y hoja de ruta", () => {
+    render(<FeaturedProject content={content.project} locale={locale} />);
+    expect(
+      screen.getByRole("heading", { level: 2, name: content.project.title }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: content.project.screenshotAlt }),
+    ).toBeInTheDocument();
+    const roadmap = screen.getByRole("list", {
+      name: content.project.roadmap.title,
+    });
+    expect(within(roadmap).getAllByRole("listitem")).toHaveLength(4);
+  });
+
+  test("experiencia con 3 puestos y 2 casos", () => {
+    render(<Experience content={content.experience} />);
+    expect(
+      screen.getByRole("heading", { level: 2, name: content.experience.title }),
+    ).toBeInTheDocument();
+    const jobs = screen.getByRole("list", { name: content.experience.title });
+    expect(within(jobs).getAllByRole("listitem")).toHaveLength(3);
+    for (const item of content.experience.cases) {
+      expect(
+        screen.getByRole("heading", { level: 3, name: item.title }),
+      ).toBeInTheDocument();
+      expect(screen.getByText(item.result)).toBeInTheDocument();
+    }
+  });
+
+  test("cómo trabajo y formación", () => {
+    render(
+      <>
+        <HowIWork content={content.howIWork} />
+        <Education content={content.education} />
+      </>,
+    );
+    expect(
+      screen.getByRole("heading", { level: 2, name: content.howIWork.title }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: content.education.title }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(content.howIWork.steps[3])).toBeInTheDocument();
+    expect(
+      screen.getByText(content.education.certifications[0].name),
+    ).toBeInTheDocument();
+  });
+
+  test("contacto con email", () => {
+    render(<Contact content={content.contact} />);
+    expect(
+      screen.getByRole("link", { name: "gustavo@sandincarral.es" }),
+    ).toHaveAttribute("href", "mailto:gustavo@sandincarral.es");
+  });
+});

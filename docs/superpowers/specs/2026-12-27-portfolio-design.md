@@ -28,13 +28,16 @@ Web personal de Gustavo Sandin Carral, enlazada desde LinkedIn. Debe presentar a
 
 | Enfoque | Contrapartida | Elegido |
 | --- | --- | --- |
-| Next.js + next-intl + MDX en Vercel | Algo más pesado que una web estática pura | Sí: demuestra el stack que vende |
+| Next.js en Vercel | Algo más pesado que una web estática pura | Sí: demuestra el stack que vende |
 | Astro con componentes React | No enseña Next.js | No |
 | Plantilla sin código (Framer, Webflow) | El portfolio deja de ser prueba de su trabajo | No |
 
 ## Decisiones técnicas
 
-Next.js (App Router, generación estática), TypeScript, next-intl, MDX para contenido, Vitest + Testing Library, Playwright, ESLint, GitHub Actions, Vercel.
+Next.js 16 (App Router, generación estática), TypeScript, Vitest + Testing Library, Playwright, ESLint, GitHub Actions, Vercel.
+
+- **Idiomas:** internacionalización nativa de Next.js 16 (`app/[lang]`, `proxy.ts`), sin next-intl. Para dos idiomas en una web estática no hace falta una dependencia, y así no choca con `cacheComponents`. (Cambio aprobado por Gustavo en la fase 2.)
+- **Contenido:** módulos TypeScript tipados por idioma (`content/es.ts`, `content/en.ts`) con un tipo común, de modo que el compilador detecta traducciones que falten. MDX se añadirá cuando haya textos largos, como la página del caso completo de Koban. (Cambio aprobado por Gustavo en la fase 2.)
 
 ## Fases
 
