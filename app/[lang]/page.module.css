@@ -10,6 +10,15 @@
   gap: 32px;
 }
 
+/* La tarjeta de IA va pegada a Formación, sin el espacio inferior de la sección. */
+.aside > section:first-child {
+  padding-bottom: 0;
+}
+
+.aside {
+  padding-bottom: 56px;
+}
+
 @media (max-width: 820px) {
   .split {
     grid-template-columns: minmax(0, 1fr);

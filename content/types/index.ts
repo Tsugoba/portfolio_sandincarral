@@ -1,3 +1,4 @@
+import type { BuiltWithAiContent } from "./builtWithAi";
 import type { ContactContent } from "./contact";
 import type { EducationContent } from "./education";
 import type { ExperienceContent } from "./experience";
@@ -15,11 +16,13 @@ export type Content = {
   project: ProjectContent;
   experience: ExperienceContent;
   howIWork: HowIWorkContent;
+  builtWithAi: BuiltWithAiContent;
   education: EducationContent;
   contact: ContactContent;
   notFound: NotFoundContent;
 };
 
+export type * from "./builtWithAi";
 export type * from "./contact";
 export type * from "./education";
 export type * from "./experience";

@@ -17,7 +17,7 @@ export function Header({ locale, nav }: { locale: Locale; nav: NavContent }) {
         <span className={styles.monogram} aria-hidden="true">
           GS
         </span>
-        Gustavo Sandin Carral
+        <span className={styles.brandName}>Gustavo Sandin Carral</span>
       </a>
       <nav className={styles.sections} aria-label={nav.sections}>
         {sections.map((section) => (

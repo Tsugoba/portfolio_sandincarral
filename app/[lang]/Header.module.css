@@ -57,5 +57,30 @@
   .sections {
     order: 3;
     width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .sections a {
+    flex: none;
+  }
+}
+
+/* En móvil solo el monograma: el nombre sigue disponible para lectores. */
+@media (max-width: 600px) {
+  .header {
+    padding-top: 12px;
+    padding-bottom: 4px;
+    row-gap: 4px;
+  }
+
+  .brandName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 }

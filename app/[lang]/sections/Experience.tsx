@@ -18,7 +18,9 @@ export function Experience({ content }: { content: ExperienceContent }) {
       >
         {content.jobs.map((job) => (
           <li key={job.dates}>
-            <p className={styles.dates}>{job.dates}</p>
+            <p className={job.current ? styles.datesCurrent : styles.dates}>
+              {job.dates}
+            </p>
             <div>
               <p className={styles.role}>
                 {job.role} · {job.company}

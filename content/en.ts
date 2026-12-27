@@ -57,6 +57,7 @@ export const en: Content = {
     title: "Experience",
     jobs: [
       {
+        current: true,
         dates: "Aug 2022 – present",
         role: "Frontend Developer",
         company: "Michael Page",
@@ -108,7 +109,18 @@ export const en: Content = {
       "4. Nothing ships without tests",
       "5. AI helps; the decisions are mine",
     ],
-    aiLink: "How I built this site with AI",
+  },
+  builtWithAi: {
+    title: "Built with AI, decided by me",
+    description:
+      "I built this site with Claude Code: the AI wrote much of the code, while I made the design decisions, reviewed every phase and approved every change.",
+    cta: "How I built this site with AI",
+    consoleHint: "Poking around the code? Type “claude” anywhere on the page.",
+    easterEgg: [
+      "$ claude --whoami",
+      "My pair programmer on this site.",
+      "The decisions are mine.",
+    ],
   },
   education: {
     title: "Education",

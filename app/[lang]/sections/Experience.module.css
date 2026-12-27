@@ -15,10 +15,17 @@
   border-top: 1px solid var(--line);
 }
 
-.dates {
+.dates,
+.datesCurrent {
   margin: 0;
   font-family: var(--font-mono);
   font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* Solo el puesto actual usa el acento: el color indica estado, no decora. */
+.datesCurrent {
   color: var(--accent);
 }
 

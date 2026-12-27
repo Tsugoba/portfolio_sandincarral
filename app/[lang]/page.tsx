@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getContent } from "@/content";
 import { isLocale } from "@/i18n/config";
+import { BuiltWithAi } from "./sections/BuiltWithAi";
 import { Contact } from "./sections/Contact";
 import { Education } from "./sections/Education";
 import { Experience } from "./sections/Experience";
@@ -20,7 +21,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Experience content={content.experience} />
       <div className={styles.split}>
         <HowIWork content={content.howIWork} />
-        <Education content={content.education} />
+        <div className={styles.aside}>
+          <Education content={content.education} />
+          <BuiltWithAi content={content.builtWithAi} />
+        </div>
       </div>
       <Contact content={content.contact} />
     </main>
