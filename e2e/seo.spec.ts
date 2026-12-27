@@ -49,3 +49,22 @@ test("robots.txt y sitemap.xml se sirven", async ({ request }) => {
   expect(sitemap.headers()["content-type"]).toContain("xml");
   expect(await sitemap.text()).toContain(`${site}/en`);
 });
+
+for (const locale of locales) {
+  test(`imagen para compartir en /${locale}`, async ({ page, request }) => {
+    const { meta } = getContent(locale);
+    await page.goto(`/${locale}`);
+
+    const og = (property: string) =>
+      attr(page, `meta[property="${property}"]`, "content");
+    const image = await og("og:image");
+    expect(image).toMatch(new RegExp(`^${site}/${locale}/`));
+    expect(await og("og:image:width")).toBe("1200");
+    expect(await og("og:image:height")).toBe("630");
+    expect(await og("og:image:alt")).toBe(meta.ogImageAlt);
+
+    const res = await request.get(new URL(image!).pathname);
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toContain("image/png");
+  });
+}
