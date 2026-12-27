@@ -1,4 +1,6 @@
 export type Job = {
+  /** Puesto actual: su fecha se destaca con el color de acento. */
+  current?: boolean;
   dates: string;
   role: string;
   company: string;

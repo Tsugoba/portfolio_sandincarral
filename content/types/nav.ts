@@ -5,4 +5,7 @@ export type NavContent = {
   contact: string;
   language: string;
   sections: string;
+  openMenu: string;
+  themeToLight: string;
+  themeToDark: string;
 };

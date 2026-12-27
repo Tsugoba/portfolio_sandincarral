@@ -1,13 +1,24 @@
 import type { ContactContent } from "@/content";
+import styles from "./Contact.module.css";
 
 export function Contact({ content }: { content: ContactContent }) {
   return (
-    <section id="contacto" aria-labelledby="contact-title">
-      <h2 id="contact-title">{content.title}</h2>
-      <p>{content.subtitle}</p>
-      <ul>
+    <section
+      id="contacto"
+      className={styles.contact}
+      aria-labelledby="contact-title"
+    >
+      <div>
+        <h2 id="contact-title" className={styles.title}>
+          {content.title}
+        </h2>
+        <p className={styles.subtitle}>{content.subtitle}</p>
+      </div>
+      <ul className={styles.links}>
         <li>
-          <a href={`mailto:${content.email}`}>{content.email}</a>
+          <a className={styles.primary} href={`mailto:${content.email}`}>
+            {content.email}
+          </a>
         </li>
         {content.links.map((link) => (
           <li key={link.href}>

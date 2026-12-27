@@ -13,6 +13,9 @@ export const es: Content = {
     contact: "Contacto",
     language: "Idioma",
     sections: "Secciones",
+    openMenu: "Menú",
+    themeToLight: "Modo claro",
+    themeToDark: "Modo oscuro",
   },
   hero: {
     greeting: "> hola, soy Gustavo Sandin Carral",
@@ -55,6 +58,7 @@ export const es: Content = {
     title: "Experiencia",
     jobs: [
       {
+        current: true,
         dates: "ago. 2022 – hoy",
         role: "Desarrollador Frontend",
         company: "Michael Page",
@@ -111,7 +115,15 @@ export const es: Content = {
       "4. Nada sale sin tests",
       "5. La IA ayuda; las decisiones son mías",
     ],
-    aiLink: "Así construí esta web con IA",
+  },
+  builtWithAi: {
+    title: "Hecha con IA, decidida por mí",
+    description:
+      "Construí esta web con Claude Code: la IA escribió buena parte del código y yo decidí el diseño, revisé cada fase y aprobé cada cambio.",
+    cta: "Cómo construí esta web con IA",
+    consoleHint: "¿Curioseando el código? Escribe «claude» en la página.",
+    easterEgg:
+      "¡Hola! Soy el compañero de pair programming de esta web. Las decisiones, eso sí, son de Gustavo.",
   },
   education: {
     title: "Formación",

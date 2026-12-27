@@ -13,7 +13,7 @@ describe.each(["es", "en"] as const)("portada en %s", (locale) => {
   test("el h1 es el nombre", () => {
     render(<Hero content={content.hero} />);
     expect(
-      screen.getByRole("heading", { level: 1, name: "Gustavo Sandin Carral" }),
+      screen.getByRole("heading", { level: 1, name: /Gustavo Sandin Carral/ }),
     ).toBeInTheDocument();
     expect(screen.getByText(content.hero.headline)).toBeInTheDocument();
     expect(
@@ -63,10 +63,11 @@ describe.each(["es", "en"] as const)("portada en %s", (locale) => {
     expect(
       screen.getByRole("heading", { level: 2, name: content.education.title }),
     ).toBeInTheDocument();
-    expect(screen.getByText(content.howIWork.steps[3])).toBeInTheDocument();
-    expect(
-      screen.getByText(content.education.certifications[0].name),
-    ).toBeInTheDocument();
+    const fullTexts = Array.from(
+      document.querySelectorAll("[data-full-text]"),
+    ).map((el) => el.textContent);
+    expect(fullTexts[0]).toContain(content.howIWork.steps[3]);
+    expect(fullTexts[1]).toContain(content.education.certifications[0].name);
   });
 
   test("contacto con email", () => {
