@@ -12,6 +12,7 @@ export const en: Contenido = {
     comoTrabajo: "How I work",
     contacto: "Contact",
     cambiarIdioma: "Language",
+    secciones: "Sections",
   },
   hero: {
     saludo: "> hi, I'm Gustavo Sandin Carral",

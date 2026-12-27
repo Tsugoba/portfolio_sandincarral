@@ -8,6 +8,7 @@ export type Contenido = {
     comoTrabajo: string;
     contacto: string;
     cambiarIdioma: string;
+    secciones: string;
   };
   hero: {
     saludo: string;

@@ -12,6 +12,7 @@ export const es: Contenido = {
     comoTrabajo: "Cómo trabajo",
     contacto: "Contacto",
     cambiarIdioma: "Idioma",
+    secciones: "Secciones",
   },
   hero: {
     saludo: "> hola, soy Gustavo Sandin Carral",

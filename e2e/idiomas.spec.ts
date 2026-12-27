@@ -54,3 +54,10 @@ test("alternates hreflang", async ({ page }) => {
     page.locator('link[rel="alternate"][hreflang="es"][href$="/es"]'),
   ).toHaveCount(1);
 });
+
+test("cambiar de idioma", async ({ page }) => {
+  await page.goto("/es");
+  await page.getByRole("link", { name: "EN", exact: true }).click();
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});

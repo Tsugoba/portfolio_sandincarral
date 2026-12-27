@@ -35,6 +35,14 @@ La web queda en http://localhost:3000.
 | `npm test` | Tests unitarios con Vitest |
 | `npm run test:e2e` | Tests e2e con Playwright contra el build de producción |
 
+## Idiomas y contenido
+
+La web está en español (`/es`, por defecto) e inglés (`/en`).
+
+- **Rutas:** todas las páginas viven bajo `app/[lang]`. `proxy.ts` redirige cualquier ruta sin idioma a `/es` + la ruta (por ejemplo, `/proyectos` → `/es/proyectos`). Los archivos estáticos no pasan por el proxy.
+- **Textos:** están en `content/es.ts` y `content/en.ts`, con el mismo tipo (`content/tipos.ts`). Para cambiar un texto, edítalo en los dos archivos. Si falta una traducción, `npm run typecheck` falla, y un test comprueba que los dos idiomas tienen la misma estructura y ningún texto vacío.
+- **Imágenes y CV:** en `public/` (foto, capturas de Koban por idioma) y `public/cv/` (CV en PDF por idioma).
+
 ## Integración continua
 
 Cada push ejecuta en GitHub Actions: `npm ci` → lint → tipos → tests unitarios → tests e2e. Si algo falla, el pipeline se pone en rojo y se adjunta el informe de Playwright.
