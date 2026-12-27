@@ -1,5 +1,7 @@
 # sandincarral.es
 
+[![CI](https://github.com/Tsugoba/portfolio_sandincarral/actions/workflows/ci.yml/badge.svg)](https://github.com/Tsugoba/portfolio_sandincarral/actions/workflows/ci.yml)
+
 Portfolio personal de **Gustavo Sandin Carral**, desarrollador frontend (React / Next.js) en camino a la dirección de proyectos.
 
 ## Stack
@@ -28,8 +30,14 @@ La web queda en http://localhost:3000.
 | `npm run dev` | Servidor de desarrollo |
 | `npm run build` | Build de producción |
 | `npm run start` | Sirve el build de producción |
-| `npm run lint` | ESLint sobre todo el proyecto |
+| `npm run lint` | ESLint sobre todo el proyecto (cualquier aviso cuenta como error) |
 | `npm run typecheck` | Genera los tipos de rutas de Next y comprueba TypeScript |
+| `npm test` | Tests unitarios con Vitest |
+| `npm run test:e2e` | Tests e2e con Playwright contra el build de producción |
+
+## Integración continua
+
+Cada push ejecuta en GitHub Actions: `npm ci` → lint → tipos → tests unitarios → tests e2e. Si algo falla, el pipeline se pone en rojo y se adjunta el informe de Playwright.
 
 ## Documentación del proyecto
 
