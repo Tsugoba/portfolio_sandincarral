@@ -2,25 +2,39 @@ import { expect, test } from "@playwright/test";
 
 for (const locale of ["es", "en"]) {
   test.describe(`móvil en /${locale}`, () => {
-    test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    test.use({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+    });
 
     test("no hay scroll horizontal", async ({ page }) => {
       await page.goto(`/${locale}`);
       const fits = await page.evaluate(
-        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+        () =>
+          document.documentElement.scrollWidth <=
+          document.documentElement.clientWidth,
       );
       expect(fits).toBe(true);
     });
   });
 }
 
-test("la cabecera muestra secciones, idioma y tema en escritorio", async ({ page }) => {
+test("la cabecera muestra secciones, idioma y tema en escritorio", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/es");
   const header = page.getByRole("banner");
-  await expect(header.getByRole("navigation", { name: "Secciones" })).toBeVisible();
-  await expect(header.getByRole("navigation", { name: "Idioma" })).toBeVisible();
-  await expect(header.getByRole("button", { name: "Modo claro" })).toBeVisible();
+  await expect(
+    header.getByRole("navigation", { name: "Secciones" }),
+  ).toBeVisible();
+  await expect(
+    header.getByRole("navigation", { name: "Idioma" }),
+  ).toBeVisible();
+  await expect(
+    header.getByRole("button", { name: "Modo claro" }),
+  ).toBeVisible();
   const box = await header.boundingBox();
   expect(box!.height).toBeLessThan(120);
 });

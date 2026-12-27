@@ -1,0 +1,152 @@
+"use client";
+
+import {
+  Fragment,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import styles from "./TypedLines.module.css";
+
+export type CodeToken = {
+  text: string;
+  kind?: "keyword" | "string" | "comment" | "prompt";
+};
+
+export type CodeLine = CodeToken[];
+
+type Props = {
+  lines: CodeLine[];
+  /** Tiempo total de escritura en ms, sea cual sea la longitud. */
+  duration?: number;
+  /** "view": empieza al entrar en pantalla. "load": empieza al cargar. */
+  trigger?: "view" | "load";
+};
+
+const TICK_MS = 16;
+
+const noSubscription = () => () => {};
+
+// Solo se anima en el navegador, con soporte para observar la pantalla y sin
+// «reducir movimiento». En el servidor, y por tanto sin JavaScript, nunca.
+function canAnimate(trigger: Props["trigger"]) {
+  if (typeof window.matchMedia !== "function") return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    return false;
+  return trigger === "load" || typeof IntersectionObserver !== "undefined";
+}
+
+// Posición de inicio de cada token en el texto completo (los saltos de línea cuentan 1).
+function withOffsets(lines: CodeLine[]) {
+  let offset = 0;
+  return lines.map((line, i) => {
+    const tokens = line.map((token) => {
+      const start = offset;
+      offset += token.text.length;
+      return { ...token, start };
+    });
+    const newlineAt = i < lines.length - 1 ? offset++ : -1;
+    return { tokens, newlineAt };
+  });
+}
+
+export function TypedLines({
+  lines,
+  duration = 2000,
+  trigger = "view",
+}: Props) {
+  const fullText = lines
+    .map((line) => line.map((token) => token.text).join(""))
+    .join("\n");
+  const total = fullText.length;
+  const animate = useSyncExternalStore(
+    noSubscription,
+    () => canAnimate(trigger),
+    () => false,
+  );
+  const [typed, setTyped] = useState(0);
+  const [finished, setFinished] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!animate || finished) return;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const start = () => {
+      if (timer) return;
+      const startedAt = Date.now();
+      timer = setInterval(() => {
+        const next = Math.min(
+          total,
+          Math.ceil(((Date.now() - startedAt) / duration) * total),
+        );
+        setTyped(next);
+        if (next >= total) {
+          clearInterval(timer);
+          setFinished(true);
+        }
+      }, TICK_MS);
+    };
+    if (trigger === "load") {
+      start();
+      return () => clearInterval(timer);
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          start();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => {
+      observer.disconnect();
+      clearInterval(timer);
+    };
+  }, [animate, finished, total, duration, trigger]);
+
+  const shown = animate && !finished ? typed : total;
+  const cursor = (
+    <span className={shown < total ? styles.cursorTyping : styles.cursor} />
+  );
+  return (
+    <div ref={ref} className={styles.wrapper}>
+      <span className={styles.srOnly} data-full-text="">
+        {fullText}
+      </span>
+      <pre className={styles.code} aria-hidden="true">
+        {withOffsets(lines).map(({ tokens, newlineAt }, i) => (
+          <Fragment key={i}>
+            {tokens.map((token, j) => {
+              const cut = Math.min(
+                token.text.length,
+                Math.max(0, shown - token.start),
+              );
+              const typedPart = token.text.slice(0, cut);
+              const pendingPart = token.text.slice(cut);
+              const cursorHere =
+                shown >= token.start && shown < token.start + token.text.length;
+              const kind = token.kind ? styles[token.kind] : undefined;
+              return (
+                <Fragment key={j}>
+                  {typedPart ? <span className={kind}>{typedPart}</span> : null}
+                  {cursorHere ? cursor : null}
+                  {pendingPart ? (
+                    <span className={styles.pending} data-pending="">
+                      {pendingPart}
+                    </span>
+                  ) : null}
+                </Fragment>
+              );
+            })}
+            {newlineAt >= 0 && shown === newlineAt ? cursor : null}
+            {newlineAt >= 0 ? "\n" : null}
+          </Fragment>
+        ))}
+        {shown >= total ? cursor : null}
+      </pre>
+    </div>
+  );
+}

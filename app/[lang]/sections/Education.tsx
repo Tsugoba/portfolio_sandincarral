@@ -1,6 +1,21 @@
 import type { EducationContent } from "@/content";
-import styles from "./Education.module.css";
+import { CodeWindow } from "../code/CodeWindow";
+import { TypedLines, type CodeLine } from "../code/TypedLines";
 import shared from "./section.module.css";
+
+function terminalLines(content: EducationContent): CodeLine[] {
+  const entry = (tag: string, name: string): CodeLine => [
+    { text: `[${tag}]`, kind: "prompt" },
+    { text: ` ${name}` },
+  ];
+  return [
+    [{ text: "$", kind: "prompt" }, { text: " ls education/studies" }],
+    ...content.studies.map((study) => entry(study.period, study.name)),
+    [],
+    [{ text: "$", kind: "prompt" }, { text: " ls education/certifications" }],
+    ...content.certifications.map((cert) => entry(cert.label, cert.name)),
+  ];
+}
 
 export function Education({ content }: { content: EducationContent }) {
   return (
@@ -12,20 +27,9 @@ export function Education({ content }: { content: EducationContent }) {
       <h2 id="education-title" className={shared.title}>
         {content.title}
       </h2>
-      <ul className={`${shared.card} ${styles.terminal}`}>
-        {content.studies.map((study) => (
-          <li key={study.name}>
-            <span className={styles.tag}>[{study.period}]</span>{" "}
-            <span>{study.name}</span>
-          </li>
-        ))}
-        {content.certifications.map((cert) => (
-          <li key={cert.name}>
-            <span className={styles.tag}>[{cert.label}]</span>{" "}
-            <span>{cert.name}</span>
-          </li>
-        ))}
-      </ul>
+      <CodeWindow title="terminal">
+        <TypedLines lines={terminalLines(content)} />
+      </CodeWindow>
     </section>
   );
 }
