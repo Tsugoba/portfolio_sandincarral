@@ -31,3 +31,13 @@ test("el modo claro se recuerda al recargar y no hay errores", async ({
   await expect(page.getByRole("button", { name: "Modo oscuro" })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("el 404 respeta el tema claro guardado", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("theme", "light"));
+  await page.goto("/es/no-existe");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  const left = await page
+    .getByRole("heading", { level: 1, name: "Página no encontrada" })
+    .boundingBox();
+  expect(left!.x).toBeGreaterThan(8);
+});

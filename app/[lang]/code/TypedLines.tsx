@@ -32,13 +32,10 @@ const TICK_MS = 16;
 
 const noSubscription = () => () => {};
 
-// Solo se anima en el navegador, con soporte para observar la pantalla y sin
-// «reducir movimiento». En el servidor, y por tanto sin JavaScript, nunca.
-function canAnimate(trigger: Props["trigger"]) {
-  if (typeof window.matchMedia !== "function") return false;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-    return false;
-  return trigger === "load" || typeof IntersectionObserver !== "undefined";
+// Solo se anima si el script de <head> marcó <html class="motion"> (navegador sin
+// «reducir movimiento» y con IntersectionObserver). En el servidor, nunca.
+function canAnimate() {
+  return document.documentElement.classList.contains("motion");
 }
 
 // Posición de inicio de cada token en el texto completo (los saltos de línea cuentan 1).
@@ -74,11 +71,7 @@ export function TypedLines({
         .trim(),
     )
     .join("\n");
-  const animate = useSyncExternalStore(
-    noSubscription,
-    () => canAnimate(trigger),
-    () => false,
-  );
+  const animate = useSyncExternalStore(noSubscription, canAnimate, () => false);
   const [typed, setTyped] = useState(0);
   const [finished, setFinished] = useState(false);
   const ref = useRef<HTMLElement>(null);
@@ -122,13 +115,21 @@ export function TypedLines({
   }, [animate, finished, total, duration, trigger]);
 
   const shown = animate && !finished ? typed : total;
+  // Con html.motion, el CSS oculta el texto hasta que empieza a escribirse, para
+  // que no se vea entero un instante antes de animarse.
+  const started = animate && (typed > 0 || finished);
   const cursor = (
     <span className={shown < total ? styles.cursorTyping : styles.cursor} />
   );
   const Wrapper = inline ? "span" : "div";
   const Visual = inline ? "span" : "pre";
   return (
-    <Wrapper ref={ref as never} className={styles.wrapper}>
+    <Wrapper
+      ref={ref as never}
+      className={styles.wrapper}
+      data-typed=""
+      data-started={started ? "" : undefined}
+    >
       <span className={styles.srOnly} data-full-text="">
         {readerText}
       </span>

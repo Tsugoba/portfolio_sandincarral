@@ -28,14 +28,15 @@ beforeEach(() => {
       disconnect() {}
     },
   );
-  vi.stubGlobal("matchMedia", (query: string) => ({
-    matches: query.includes("reduce") && reducedMotion,
-    addEventListener() {},
-    removeEventListener() {},
-  }));
 });
 
+// El script de <head> pone html.motion salvo con «reducir movimiento».
+function setMotion() {
+  document.documentElement.classList.toggle("motion", !reducedMotion);
+}
+
 afterEach(() => {
+  document.documentElement.classList.remove("motion");
   vi.useRealTimers();
   vi.unstubAllGlobals();
 });
@@ -50,6 +51,7 @@ const forReaders = (container: HTMLElement) =>
   container.querySelector("[data-full-text]")!.textContent;
 
 test("antes de entrar en pantalla no se ve nada escrito, pero el texto completo está para lectores", () => {
+  setMotion();
   const { container } = render(<TypedLines lines={lines} />);
   expect(visible(container)).toBe("");
   expect(forReaders(container)).toBe(fullText);
@@ -57,6 +59,7 @@ test("antes de entrar en pantalla no se ve nada escrito, pero el texto completo 
 });
 
 test("al entrar en pantalla se escribe hasta el final", () => {
+  setMotion();
   const { container } = render(<TypedLines lines={lines} duration={500} />);
   act(() => enterView());
   act(() => vi.advanceTimersByTime(250));
@@ -69,11 +72,13 @@ test("al entrar en pantalla se escribe hasta el final", () => {
 
 test("con reducir movimiento aparece completo sin esperar", () => {
   reducedMotion = true;
+  setMotion();
   const { container } = render(<TypedLines lines={lines} />);
   expect(visible(container)).toBe(fullText);
 });
 
 test("no vuelve a escribirse si entra otra vez en pantalla", () => {
+  setMotion();
   const { container } = render(<TypedLines lines={lines} duration={300} />);
   act(() => enterView());
   act(() => vi.advanceTimersByTime(400));

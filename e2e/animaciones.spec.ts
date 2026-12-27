@@ -126,3 +126,33 @@ test.describe("con reducir movimiento (animaciones a, b y c)", () => {
     expect(duration).toBe("0s");
   });
 });
+
+test("el saludo no aparece entero y desaparece antes de escribirse", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const samples: number[] = [];
+    (window as unknown as { samples: number[] }).samples = samples;
+    const sample = () => {
+      const visual = document.querySelector(
+        "h1 [aria-hidden='true']",
+      ) as HTMLElement | null;
+      if (visual) {
+        const hidden = getComputedStyle(visual).visibility === "hidden";
+        const copy = visual.cloneNode(true) as HTMLElement;
+        copy.querySelectorAll("[data-pending]").forEach((el) => el.remove());
+        samples.push(hidden ? 0 : (copy.textContent ?? "").trim().length);
+      }
+      if (samples.length < 200) requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+  });
+  await page.goto("/es");
+  await page.waitForTimeout(1800);
+  const samples = await page.evaluate(
+    () => (window as unknown as { samples: number[] }).samples,
+  );
+  const drops = samples.filter((n, i) => i > 0 && n < samples[i - 1]);
+  expect(drops).toEqual([]);
+  expect(Math.max(...samples)).toBeGreaterThan(20);
+});

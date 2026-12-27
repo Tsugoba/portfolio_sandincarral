@@ -6,11 +6,7 @@ import styles from "./FeaturedProject.module.css";
 const noSubscription = () => () => {};
 
 function canAnimate() {
-  return (
-    typeof window.matchMedia === "function" &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-    typeof IntersectionObserver !== "undefined"
-  );
+  return document.documentElement.classList.contains("motion");
 }
 
 // Barra de la hoja de ruta: se rellena hasta la fase actual al entrar en pantalla.

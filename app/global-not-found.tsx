@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getContent } from "@/content";
 import { defaultLocale, locales } from "@/i18n/config";
+import { themeScript } from "./theme-script";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -31,12 +32,16 @@ const hideOtherLocales = locales
     (locale) =>
       `html[data-locale="${locale}"] [data-locale-block]:not([data-locale-block="${locale}"]) { display: none; }`,
   )
+  .concat(
+    "main { max-width: var(--max-width); margin: 0 auto; padding: clamp(48px, 10vw, 120px) clamp(16px, 4vw, 40px); }",
+  )
   .join("\n");
 
 export default function GlobalNotFound() {
   return (
     <html lang={defaultLocale}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: chooseLocale }} />
         <style>{hideOtherLocales}</style>
       </head>
