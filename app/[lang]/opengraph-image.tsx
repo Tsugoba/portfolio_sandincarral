@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { getContent } from "@/content";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
@@ -12,6 +14,12 @@ const colors = {
   accent: "#A5B4FC",
   line: "#2A3056",
 };
+
+// La foto no depende de la petición: se lee una vez al cargar el módulo.
+const photo = `data:image/jpeg;base64,${await readFile(
+  join(process.cwd(), "assets/og-photo.jpg"),
+  "base64",
+)}`;
 
 function toLocale(lang: string): Locale {
   return isLocale(lang) ? lang : defaultLocale;
@@ -46,21 +54,38 @@ export default async function OpengraphImage({
         borderBottom: `12px solid ${colors.accent}`,
       }}
     >
-      <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-        <div style={{ fontSize: 34, color: colors.accent }}>
-          {hero.greeting}
-        </div>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 48,
+        }}
+      >
         <div
-          style={{
-            fontSize: 76,
-            fontWeight: 700,
-            color: colors.text,
-            lineHeight: 1.1,
-          }}
+          style={{ display: "flex", flexDirection: "column", gap: 28, flex: 1 }}
         >
-          {hero.headline}
+          <div style={{ fontSize: 34, color: colors.accent }}>
+            {hero.greeting}
+          </div>
+          <div
+            style={{
+              fontSize: 76,
+              color: colors.text,
+              lineHeight: 1.1,
+            }}
+          >
+            {hero.headline}
+          </div>
+          <div style={{ fontSize: 36, color: colors.muted }}>{hero.role}</div>
         </div>
-        <div style={{ fontSize: 36, color: colors.muted }}>{hero.role}</div>
+        <img
+          src={photo}
+          alt=""
+          width={300}
+          height={300}
+          style={{ borderRadius: 150, border: `6px solid ${colors.accent}` }}
+        />
       </div>
       <div
         style={{
