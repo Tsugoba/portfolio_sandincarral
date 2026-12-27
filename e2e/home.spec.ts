@@ -15,13 +15,18 @@ test("el documento está en español", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
 });
 
-test("en móvil no hay scroll horizontal", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  const sinScroll = await page.evaluate(
-    () => document.documentElement.scrollWidth <= window.innerWidth,
-  );
-  expect(sinScroll).toBe(true);
+test.describe("en móvil", () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test("no hay scroll horizontal", async ({ page }) => {
+    await page.goto("/");
+    const sinScroll = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth <=
+        document.documentElement.clientWidth,
+    );
+    expect(sinScroll).toBe(true);
+  });
 });
 
 test("una ruta inexistente muestra la página 404", async ({ page }) => {
