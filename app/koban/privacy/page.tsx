@@ -1,5 +1,5 @@
 import { privacyMetadata } from "../metadata";
-import styles from "../privacy.module.css";
+import { PrivacyArticle } from "../PrivacyArticle";
 
 export const metadata = privacyMetadata(
   "en",
@@ -9,14 +9,11 @@ export const metadata = privacyMetadata(
 
 export default function KobanPrivacyPage() {
   return (
-    <main className={styles.policy}>
-      <h1>Koban privacy policy</h1>
-      <p className={styles.updated}>Last updated: 22 December 2026</p>
-      <p className={styles.lead}>
-        Koban is an expense tracker app for Android. It works without sign-up
-        and without servers: your data is stored on your phone and nobody else,
-        me included, can access it.
-      </p>
+    <PrivacyArticle
+      title="Koban privacy policy"
+      updated="Last updated: 22 December 2026"
+      lead="Koban is an expense tracker app for Android. It works without sign-up and without servers: your data is stored on your phone and nobody else, me included, can access it."
+    >
       <h2>Who is responsible</h2>
       <p>
         Koban is developed and published by Gustavo Sandín Carral, as an
@@ -114,6 +111,6 @@ export default function KobanPrivacyPage() {
         If Koban changes what it does with your data, I will update this page
         and the date above.
       </p>
-    </main>
+    </PrivacyArticle>
   );
 }

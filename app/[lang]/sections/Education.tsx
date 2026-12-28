@@ -1,7 +1,7 @@
 import type { EducationContent } from "@/content";
 import { CodeWindow } from "../code/CodeWindow";
 import { TypedLines, type CodeLine } from "../code/TypedLines";
-import shared from "./section.module.css";
+import { Section } from "./Section";
 
 function terminalLines(content: EducationContent): CodeLine[] {
   const entry = (tag: string, name: string): CodeLine => [
@@ -25,17 +25,10 @@ function terminalLines(content: EducationContent): CodeLine[] {
 
 export function Education({ content }: { content: EducationContent }) {
   return (
-    <section
-      id="formacion"
-      className={shared.section}
-      aria-labelledby="education-title"
-    >
-      <h2 id="education-title" className={shared.title}>
-        {content.title}
-      </h2>
+    <Section id="formacion" titleId="education-title" title={content.title}>
       <CodeWindow title="terminal">
         <TypedLines lines={terminalLines(content)} />
       </CodeWindow>
-    </section>
+    </Section>
   );
 }

@@ -1,5 +1,5 @@
 import { privacyMetadata } from "../metadata";
-import styles from "../privacy.module.css";
+import { PrivacyArticle } from "../PrivacyArticle";
 
 export const metadata = privacyMetadata(
   "es",
@@ -9,16 +9,11 @@ export const metadata = privacyMetadata(
 
 export default function KobanPrivacyPage() {
   return (
-    <main className={styles.policy}>
-      <h1>Política de privacidad de Koban</h1>
-      <p className={styles.updated}>
-        Última actualización: 22 de diciembre de 2026
-      </p>
-      <p className={styles.lead}>
-        Koban es una app de control de gastos para Android. Funciona sin
-        registro y sin servidores: tus datos se guardan en tu móvil y nadie más,
-        tampoco yo, tiene acceso a ellos.
-      </p>
+    <PrivacyArticle
+      title="Política de privacidad de Koban"
+      updated="Última actualización: 22 de diciembre de 2026"
+      lead="Koban es una app de control de gastos para Android. Funciona sin registro y sin servidores: tus datos se guardan en tu móvil y nadie más, tampoco yo, tiene acceso a ellos."
+    >
       <h2>Responsable</h2>
       <p>
         Koban la desarrolla y publica Gustavo Sandín Carral, como particular.
@@ -120,6 +115,6 @@ export default function KobanPrivacyPage() {
         Si Koban cambia lo que hace con tus datos, actualizaré esta página y la
         fecha de arriba.
       </p>
-    </main>
+    </PrivacyArticle>
   );
 }

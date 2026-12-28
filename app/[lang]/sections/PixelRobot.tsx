@@ -1,5 +1,3 @@
-import styles from "./PixelRobot.module.css";
-
 // Robot pixelado original de esta web (cuadrícula de 12 × 12).
 // «#» cuerpo, «o» ojos, «-» boca, «.» vacío.
 const SPRITE = [
@@ -20,7 +18,7 @@ const SPRITE = [
 export function PixelRobot() {
   return (
     <svg
-      className={styles.robot}
+      className="flex-none motion-safe:animate-robot-pop"
       viewBox="0 0 12 12"
       width="72"
       height="72"
@@ -39,10 +37,10 @@ export function PixelRobot() {
               height="1"
               className={
                 cell === "o"
-                  ? styles.eye
+                  ? "origin-center fill-foreground [transform-box:fill-box] motion-safe:animate-robot-blink"
                   : cell === "-"
-                    ? styles.mouth
-                    : styles.body
+                    ? "fill-muted-foreground"
+                    : "fill-primary"
               }
             />
           ),

@@ -1,7 +1,7 @@
 import type { HowIWorkContent } from "@/content";
 import { CodeWindow } from "../code/CodeWindow";
 import { TypedLines, type CodeLine } from "../code/TypedLines";
-import shared from "./section.module.css";
+import { Section } from "./Section";
 
 // El código va en inglés en todos los idiomas; solo se traducen los comentarios.
 function codeLines(steps: string[]): CodeLine[] {
@@ -47,17 +47,10 @@ function codeLines(steps: string[]): CodeLine[] {
 
 export function HowIWork({ content }: { content: HowIWorkContent }) {
   return (
-    <section
-      id="como-trabajo"
-      className={shared.section}
-      aria-labelledby="how-i-work-title"
-    >
-      <h2 id="how-i-work-title" className={shared.title}>
-        {content.title}
-      </h2>
+    <Section id="como-trabajo" titleId="how-i-work-title" title={content.title}>
       <CodeWindow title={content.fileName}>
         <TypedLines lines={codeLines(content.steps)} />
       </CodeWindow>
-    </section>
+    </Section>
   );
 }
