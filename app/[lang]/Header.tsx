@@ -9,6 +9,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 export function Header({ locale, nav }: { locale: Locale; nav: NavContent }) {
   const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
   const sections = [
     { id: "proyectos", label: nav.projects },
@@ -25,12 +26,21 @@ export function Header({ locale, nav }: { locale: Locale; nav: NavContent }) {
         burger.current?.focus();
       }
     };
+    // pointerdown y no click: Safari en iOS no siempre emite click al tocar texto.
+    const onPointerDown = (event: PointerEvent) => {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [open]);
 
   return (
     <header
+      ref={header}
       className={`sticky top-0 z-10 border-b bg-background/88 backdrop-blur-[10px] ${
         // Con el menú abierto, cabecera y menú son un solo bloque opaco.
         open ? "max-lg:bg-background" : ""
