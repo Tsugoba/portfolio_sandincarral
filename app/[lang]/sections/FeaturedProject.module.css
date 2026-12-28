@@ -112,6 +112,7 @@
 
 .roadmap li {
   display: grid;
+  align-content: start;
   gap: 2px;
   padding: 14px 16px;
   border-top: 3px solid var(--accent);
@@ -147,28 +148,75 @@ li[data-status="in-progress"] .stepStatus {
   .body {
     grid-template-columns: 1fr;
   }
+}
 
+/* En móvil, la hoja de ruta es una línea de tiempo vertical: el propio trazo
+   marca el progreso, así que la barra horizontal sobra. */
+@media (max-width: 700px) {
   .bar {
-    height: 8px;
-    margin-bottom: 16px;
-    border-radius: 4px;
-    background: var(--line);
-    overflow: hidden;
-  }
-
-  .barFill {
-    height: 100%;
-    border-radius: 4px;
-    background: var(--accent);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .barFill {
-      transition: width 0.8s ease-out;
-    }
+    display: none;
   }
 
   .roadmap ol {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .roadmap li,
+  .roadmap li[data-status="in-progress"] {
+    position: relative;
+    padding: 0 0 24px 32px;
+    border-top: 0;
+    border-radius: 0;
+    background: none;
+    font-size: 1rem;
+  }
+
+  .roadmap li:last-child {
+    padding-bottom: 0;
+  }
+
+  /* Trazo hasta la fase siguiente. */
+  .roadmap li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 13px;
+    bottom: -13px;
+    left: 7px;
+    width: 2px;
+    background: var(--line);
+  }
+
+  .roadmap li[data-status="done"]::after {
+    background: var(--accent);
+  }
+
+  /* La fase en curso va por la mitad, igual que en la barra. */
+  .roadmap li[data-status="in-progress"]::after {
+    background: linear-gradient(var(--accent) 50%, var(--line) 50%);
+  }
+
+  /* Punto de cada fase: lleno (hecha), con halo (en curso) o hueco (próxima). */
+  .roadmap li::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 5px;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .roadmap li[data-status="in-progress"]::before {
+    background: radial-gradient(var(--accent) 3px, var(--card) 4px);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  .roadmap li[data-status="next"]::before {
+    border-color: var(--muted);
+    background: var(--card);
   }
 }

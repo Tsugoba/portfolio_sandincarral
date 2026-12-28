@@ -86,3 +86,31 @@ test.describe("foto en móvil", () => {
     expect(width).toBeLessThanOrEqual(384);
   });
 });
+
+for (const width of [320, 390]) {
+  test(`a ${width} px, la hoja de ruta es una línea de tiempo vertical`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/es");
+    const steps = page
+      .getByRole("list", { name: "Hoja de ruta" })
+      .getByRole("listitem");
+    await expect(steps).toHaveCount(4);
+    const boxes = await steps.evaluateAll((items) =>
+      items.map((item) => {
+        const { x, y, height } = item.getBoundingClientRect();
+        return { x, y, height };
+      }),
+    );
+    for (let i = 1; i < boxes.length; i++) {
+      expect(boxes[i].x).toBe(boxes[0].x);
+      expect(boxes[i].y).toBeGreaterThanOrEqual(
+        boxes[i - 1].y + boxes[i - 1].height - 1,
+      );
+    }
+    // El trazo vertical ya marca el progreso: la barra horizontal sobra.
+    await expect(page.getByRole("progressbar")).toBeHidden();
+    await expect(page.getByText("fase 3 de 4")).toBeVisible();
+  });
+}
