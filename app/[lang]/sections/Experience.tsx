@@ -1,37 +1,37 @@
+import { Card } from "@/components/ui/card";
 import type { ExperienceContent } from "@/content";
 import { Section } from "./Section";
 
 export function Experience({ content }: { content: ExperienceContent }) {
   return (
     <Section id="experiencia" titleId="experience-title" title={content.title}>
-      <ol
-        className="mb-12 divide-y rounded-xl border bg-card"
-        aria-label={content.title}
-      >
-        {content.jobs.map((job) => (
-          <li
-            key={job.dates}
-            className="grid grid-cols-[190px_minmax(0,1fr)] gap-x-8 gap-y-2 px-7 py-5.5 max-md:grid-cols-1 max-md:p-5"
-          >
-            {/* Solo el puesto actual usa el acento: el color indica estado, no decora. */}
-            <p
-              className={`font-mono text-sm tabular-nums ${
-                job.current ? "text-primary" : "text-muted-foreground"
-              }`}
+      <Card asChild className="mb-12 divide-y">
+        <ol aria-label={content.title}>
+          {content.jobs.map((job) => (
+            <li
+              key={job.dates}
+              className="grid grid-cols-[190px_minmax(0,1fr)] gap-x-8 gap-y-2 px-7 py-5.5 max-md:grid-cols-1 max-md:p-5"
             >
-              {job.dates}
-            </p>
-            <div>
-              <p className="font-bold">
-                {job.role} · {job.company}
+              {/* Solo el puesto actual usa el acento: el color indica estado, no decora. */}
+              <p
+                className={`font-mono text-sm tabular-nums ${
+                  job.current ? "text-primary" : "text-muted-foreground"
+                }`}
+              >
+                {job.dates}
               </p>
-              <p className="mt-0.5 max-w-[44em] text-base text-muted-foreground">
-                {job.description}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
+              <div>
+                <p className="font-bold">
+                  {job.role} · {job.company}
+                </p>
+                <p className="mt-0.5 max-w-[44em] text-base text-muted-foreground">
+                  {job.description}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Card>
       {content.cases.map((item) => (
         <article key={item.title} className="not-last:mb-10">
           <p className="text-sm text-muted-foreground">{item.label}</p>
@@ -61,11 +61,9 @@ function CaseStep({
   highlighted?: boolean;
 }) {
   return (
-    <div
-      className={`rounded-xl border px-6 py-5.5 ${highlighted ? "bg-accent" : "bg-card"}`}
-    >
+    <Card className={highlighted ? "bg-accent px-6 py-5.5" : "px-6 py-5.5"}>
       <dt className="mb-1.5 font-mono text-xs text-primary">{label}</dt>
       <dd className="text-base">{text}</dd>
-    </div>
+    </Card>
   );
 }

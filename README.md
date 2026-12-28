@@ -9,7 +9,7 @@ Portfolio personal de **Gustavo Sandin Carral**, desarrollador frontend (React /
 ## Stack
 
 - [Next.js](https://nextjs.org) (App Router, generación estática) + TypeScript
-- [Tailwind CSS 4](https://tailwindcss.com)
+- [Tailwind CSS 4](https://tailwindcss.com) + [shadcn/ui](https://ui.shadcn.com)
 - ESLint
 - Vitest + Testing Library (tests unitarios)
 - Playwright (tests e2e)
@@ -55,6 +55,12 @@ Los estilos son clases de Tailwind CSS 4 en cada componente. `app/globals.css` d
 
 - **Colores:** las variables usan los nombres de shadcn/ui (`background`, `card`, `primary`…) y cambian con `data-theme`. La paleta de serie de Tailwind está desactivada: solo se pueden usar los colores de esta web.
 - **Tema claro y oscuro:** un script mínimo aplica el tema guardado antes de pintar, así que la página no parpadea.
+
+**shadcn/ui**
+
+`Button`, `Card` y `Progress` vienen de shadcn/ui y están en `components/ui/`, adaptados a los colores y tamaños de la web. Con `asChild` el estilo se aplica a la etiqueta que toca: un enlace sigue siendo `<a>`, y una sección, `<section>`.
+
+El carrusel y el menú móvil no usan shadcn/ui a propósito: el desplazamiento nativo y un botón con `aria-expanded` ya son accesibles, y sus equivalentes añadirían JavaScript sin mejorar nada.
 
 ## Despliegue
 

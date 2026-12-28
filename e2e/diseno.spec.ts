@@ -114,3 +114,14 @@ for (const width of [320, 390]) {
     await expect(page.getByText("fase 3 de 4")).toBeVisible();
   });
 }
+
+for (const locale of ["es", "en"]) {
+  test(`a 320 px, /${locale} no se desborda a lo ancho`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto(`/${locale}`);
+    const width = await page.evaluate(
+      () => document.documentElement.scrollWidth,
+    );
+    expect(width).toBeLessThanOrEqual(320);
+  });
+}

@@ -2,10 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 import type { ProjectContent } from "@/content";
-
-const buttonClasses =
-  "inline-grid size-11 place-items-center rounded-md border bg-card hover:border-primary aria-disabled:cursor-default aria-disabled:border-border aria-disabled:text-muted-foreground aria-disabled:opacity-50";
 
 // Carrusel sobre el desplazamiento nativo: se desliza con el dedo, el trackpad
 // o el teclado, y los botones solo mueven ese mismo desplazamiento.
@@ -75,30 +73,32 @@ export function ScreenshotCarousel({
         ))}
       </ul>
       <div className="mt-3 flex items-center justify-center gap-3">
-        <button
+        <Button
           type="button"
-          className={buttonClasses}
+          variant="control"
+          size="icon"
           aria-label={gallery.previous}
           aria-disabled={index === 0}
           onClick={() => goTo(index - 1)}
         >
           <Chevron direction="left" />
-        </button>
+        </Button>
         <p
           className="min-w-[5em] text-center text-md text-muted-foreground tabular-nums"
           aria-live="polite"
         >
           {index + 1} {gallery.of} {screenshots.length}
         </p>
-        <button
+        <Button
           type="button"
-          className={buttonClasses}
+          variant="control"
+          size="icon"
           aria-label={gallery.next}
           aria-disabled={index === last}
           onClick={() => goTo(index + 1)}
         >
           <Chevron direction="right" />
-        </button>
+        </Button>
       </div>
     </div>
   );
