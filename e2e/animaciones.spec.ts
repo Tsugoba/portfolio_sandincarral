@@ -156,3 +156,36 @@ test("el saludo no aparece entero y desaparece antes de escribirse", async ({
   expect(drops).toEqual([]);
   expect(Math.max(...samples)).toBeGreaterThan(20);
 });
+
+test.describe("en móvil", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  for (const lang of ["es", "en"]) {
+    for (const section of ["como-trabajo", "formacion"]) {
+      test(`escribir #${section} no mueve lo que hay debajo (${lang})`, async ({
+        page,
+      }) => {
+        await page.goto(`/${lang}`);
+        await page.evaluate(() => document.fonts.ready);
+        // Mide el alto en cada fotograma hasta que termina de escribirse.
+        const heights = await page
+          .locator(`#${section} pre`)
+          .evaluate(async (pre) => {
+            const seen = new Set([pre.getBoundingClientRect().height]);
+            pre.scrollIntoView({ block: "center" });
+            const limit = performance.now() + 6000;
+            let started = false;
+            while (performance.now() < limit) {
+              await new Promise(requestAnimationFrame);
+              seen.add(pre.getBoundingClientRect().height);
+              const pending = pre.querySelector("[data-pending]");
+              if (pending) started = true;
+              if (started && !pending) return [...seen];
+            }
+            throw new Error("no ha terminado de escribirse");
+          });
+        expect(heights).toHaveLength(1);
+      });
+    }
+  }
+});
