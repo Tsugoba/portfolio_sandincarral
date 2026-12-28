@@ -45,6 +45,27 @@ test.describe("cabecera en móvil", () => {
     await expect(burger).toBeFocused();
   });
 
+  test("el menú abierto forma un solo bloque con la cabecera", async ({
+    page,
+  }) => {
+    await page.goto("/es");
+    const header = page.getByRole("banner");
+    await header.getByRole("button", { name: "Menú" }).click();
+    const background = (selector: string) =>
+      page
+        .locator(selector)
+        .evaluate((el) => getComputedStyle(el).backgroundColor);
+    // Mismo fondo opaco: el contenido de la página no asoma en la unión.
+    await expect
+      .poll(async () => (await background("header")) === (await background("#site-menu")))
+      .toBe(true);
+    const headerBox = (await header.boundingBox())!;
+    const firstLink = (await header
+      .getByRole("link", { name: "Proyectos" })
+      .boundingBox())!;
+    expect(firstLink.y - (headerBox.y + headerBox.height)).toBeLessThanOrEqual(1);
+  });
+
   test("la cabecera queda fija al hacer scroll", async ({ page }) => {
     await page.goto("/es");
     await page.mouse.wheel(0, 2000);
