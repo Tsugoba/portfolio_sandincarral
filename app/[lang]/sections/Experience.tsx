@@ -27,6 +27,21 @@ export function Experience({ content }: { content: ExperienceContent }) {
                 <p className="mt-0.5 max-w-[44em] text-base text-muted-foreground">
                   {job.description}
                 </p>
+                {job.stages && (
+                  <ul className="mt-4 grid max-w-[44em] gap-4">
+                    {job.stages.map((stage) => (
+                      <li key={stage.dates}>
+                        <p className="font-mono text-sm text-muted-foreground tabular-nums">
+                          {stage.dates}
+                        </p>
+                        <p className="font-bold">{stage.title}</p>
+                        <p className="text-base text-muted-foreground">
+                          {stage.description}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </li>
           ))}

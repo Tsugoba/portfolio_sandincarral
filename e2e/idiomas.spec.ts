@@ -8,7 +8,7 @@ test('"/" redirige a /es', async ({ page }) => {
 test('"/en" está en inglés', async ({ page }) => {
   await page.goto("/en");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page).toHaveTitle("Gustavo Sandin Carral · Frontend Developer");
+  await expect(page).toHaveTitle("Gustavo Sandín Carral · Frontend Developer");
 });
 
 test("ruta sin idioma conserva la subruta", async ({ page }) => {

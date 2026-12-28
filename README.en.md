@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/Tsugoba/portfolio_sandincarral/actions/workflows/ci.yml/badge.svg)](https://github.com/Tsugoba/portfolio_sandincarral/actions/workflows/ci.yml)
 
-Personal portfolio of **Gustavo Sandin Carral**, a frontend developer (React / Next.js) on the way to project management.
+Personal portfolio of **Gustavo Sandín Carral**, a frontend developer (React / Next.js) on the way to project management.
 
 ## Stack
 

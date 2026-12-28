@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const lastStep = "// 5. La IA ayuda; las decisiones son mías";
+const lastStep = "6. Reviso y decido yo";
 
 // Texto ya escrito: excluye la parte pendiente, que ocupa su sitio pero no se ve.
 function typedText(selector: string) {
@@ -36,7 +36,7 @@ test("la terminal de formación también se escribe", async ({ page }) => {
   await page.locator("#formacion pre").scrollIntoViewIfNeeded();
   await expect
     .poll(() => typedTerminal(page), { timeout: 5000 })
-    .toContain("AI For Everyone");
+    .toContain("Spring Boot Fundamentals");
 });
 
 test("el bloque no cambia de alto mientras se escribe", async ({ page }) => {
@@ -63,7 +63,7 @@ test.describe("con reducir movimiento", () => {
       timeout: 500,
     });
     await expect(page.locator("#formacion pre")).toContainText(
-      "AI For Everyone",
+      "Spring Boot Fundamentals",
       {
         timeout: 500,
       },
@@ -71,7 +71,7 @@ test.describe("con reducir movimiento", () => {
   });
 });
 
-const greeting = "hola, soy Gustavo Sandin Carral";
+const greeting = "hola, soy Gustavo Sandín Carral";
 const typedGreeting = typedText("h1 [aria-hidden='true']");
 
 test("el saludo se escribe al cargar", async ({ page }) => {

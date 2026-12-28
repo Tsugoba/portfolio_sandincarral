@@ -4,7 +4,7 @@ Español · [English](README.en.md)
 
 [![CI](https://github.com/Tsugoba/portfolio_sandincarral/actions/workflows/ci.yml/badge.svg)](https://github.com/Tsugoba/portfolio_sandincarral/actions/workflows/ci.yml)
 
-Portfolio personal de **Gustavo Sandin Carral**, desarrollador frontend (React / Next.js) en camino a la dirección de proyectos.
+Portfolio personal de **Gustavo Sandín Carral**, desarrollador frontend (React / Next.js) en camino a la dirección de proyectos.
 
 ## Stack
 

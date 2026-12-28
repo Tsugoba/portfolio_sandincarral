@@ -3,10 +3,10 @@ import { expect, test } from "@playwright/test";
 test("la portada carga con título y nombre", async ({ page }) => {
   await page.goto("/es");
   await expect(page).toHaveTitle(
-    "Gustavo Sandin Carral · Desarrollador Frontend",
+    "Gustavo Sandín Carral · Desarrollador Frontend",
   );
   await expect(
-    page.getByRole("heading", { level: 1, name: /Gustavo Sandin Carral/ }),
+    page.getByRole("heading", { level: 1, name: /Gustavo Sandín Carral/ }),
   ).toBeVisible();
 });
 
