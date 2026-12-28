@@ -7,9 +7,15 @@ describe("sitemap", () => {
       es: "https://sandincarral.es/es",
       en: "https://sandincarral.es/en",
     };
+    const privacy = {
+      es: "https://sandincarral.es/koban/privacidad",
+      en: "https://sandincarral.es/koban/privacy",
+    };
     expect(sitemap()).toEqual([
       { url: "https://sandincarral.es/es", alternates: { languages } },
       { url: "https://sandincarral.es/en", alternates: { languages } },
+      { url: privacy.es, alternates: { languages: privacy } },
+      { url: privacy.en, alternates: { languages: privacy } },
     ]);
   });
 });

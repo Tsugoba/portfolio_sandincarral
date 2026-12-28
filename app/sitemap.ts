@@ -1,13 +1,23 @@
 import type { MetadataRoute } from "next";
-import { locales } from "@/i18n/config";
+import { locales, type Locale } from "@/i18n/config";
+import { kobanPrivacyPaths } from "@/i18n/routes";
 import { siteUrl } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+function localizedEntries(
+  pathFor: (locale: Locale) => string,
+): MetadataRoute.Sitemap {
   const languages = Object.fromEntries(
-    locales.map((locale) => [locale, `${siteUrl}/${locale}`]),
+    locales.map((locale) => [locale, siteUrl + pathFor(locale)]),
   );
   return locales.map((locale) => ({
-    url: `${siteUrl}/${locale}`,
+    url: siteUrl + pathFor(locale),
     alternates: { languages },
   }));
+}
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    ...localizedEntries((locale) => `/${locale}`),
+    ...localizedEntries((locale) => kobanPrivacyPaths[locale]),
+  ];
 }

@@ -4,22 +4,9 @@
 
 .body {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: 340px minmax(0, 1fr);
   gap: 40px;
   align-items: center;
-}
-
-.screen {
-  display: grid;
-  place-items: center;
-  padding: 20px 32px;
-  border-radius: 12px;
-  background: var(--bg);
-}
-
-.screen img {
-  width: 200px;
-  border-radius: 14px;
 }
 
 .name {
@@ -52,6 +39,23 @@
 
 .facts dd {
   margin: 0;
+}
+
+/* Discreto, pero con 44 px de alto para pulsarlo bien. */
+.privacy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+
+.privacy:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
 }
 
 .roadmap {
@@ -146,7 +150,8 @@ li[data-status="in-progress"] .stepStatus {
 
 @media (max-width: 820px) {
   .body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
 }
 

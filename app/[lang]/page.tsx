@@ -17,7 +17,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <main className={styles.main}>
       <Hero content={content.hero} />
-      <FeaturedProject content={content.project} locale={lang} />
+      <FeaturedProject content={content.project} />
       <Experience content={content.experience} />
       <div className={styles.split}>
         <HowIWork content={content.howIWork} />

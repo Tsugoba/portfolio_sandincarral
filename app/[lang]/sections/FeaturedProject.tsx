@@ -1,14 +1,8 @@
-import Image from "next/image";
 import type { ProjectContent } from "@/content";
-import type { Locale } from "@/i18n/config";
 import styles from "./FeaturedProject.module.css";
 import { RoadmapBar } from "./RoadmapBar";
+import { ScreenshotCarousel } from "./ScreenshotCarousel";
 import shared from "./section.module.css";
-
-const screenshots: Record<Locale, string> = {
-  es: "/koban-inicio-es.png",
-  en: "/koban-home-en.png",
-};
 
 // Hasta la mitad de la fase en curso: (fases hechas + 0,5) / total.
 function progress(content: ProjectContent) {
@@ -18,13 +12,7 @@ function progress(content: ProjectContent) {
   return ((done + current) / steps.length) * 100;
 }
 
-export function FeaturedProject({
-  content,
-  locale,
-}: {
-  content: ProjectContent;
-  locale: Locale;
-}) {
+export function FeaturedProject({ content }: { content: ProjectContent }) {
   return (
     <section
       id="proyectos"
@@ -36,15 +24,7 @@ export function FeaturedProject({
       </h2>
       <div className={`${shared.card} ${styles.project}`}>
         <div className={styles.body}>
-          <div className={styles.screen}>
-            <Image
-              src={screenshots[locale]}
-              alt={content.screenshotAlt}
-              width={1080}
-              height={1920}
-              sizes="240px"
-            />
-          </div>
+          <ScreenshotCarousel gallery={content.gallery} />
           <div>
             <h3 className={styles.name}>{content.name}</h3>
             <p className={styles.description}>{content.description}</p>
@@ -56,6 +36,9 @@ export function FeaturedProject({
                 </div>
               ))}
             </dl>
+            <a className={styles.privacy} href={content.privacy.href}>
+              {content.privacy.label}
+            </a>
           </div>
         </div>
         <div className={styles.roadmap}>

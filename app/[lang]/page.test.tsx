@@ -33,13 +33,14 @@ describe.each(["es", "en"] as const)("portada en %s", (locale) => {
   });
 
   test("proyecto destacado con captura y hoja de ruta", () => {
-    render(<FeaturedProject content={content.project} locale={locale} />);
+    render(<FeaturedProject content={content.project} />);
     expect(
       screen.getByRole("heading", { level: 2, name: content.project.title }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("img", { name: content.project.screenshotAlt }),
-    ).toBeInTheDocument();
+    const gallery = screen.getByRole("list", {
+      name: content.project.gallery.label,
+    });
+    expect(within(gallery).getAllByRole("img")).toHaveLength(5);
     const roadmap = screen.getByRole("list", {
       name: content.project.roadmap.title,
     });

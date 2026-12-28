@@ -3,9 +3,7 @@ import { notFound } from "next/navigation";
 import { getContent } from "@/content";
 import { defaultLocale, isLocale, locales, type Locale } from "@/i18n/config";
 import { ogLocale, siteName, siteUrl } from "@/lib/site";
-import { themeScript } from "../theme-script";
-import { Header } from "./Header";
-import "../globals.css";
+import { SiteDocument } from "../SiteDocument";
 
 async function localeFrom(params: Promise<{ lang: string }>): Promise<Locale> {
   const { lang } = await params;
@@ -47,16 +45,5 @@ export default async function RootLayout({
   params,
 }: LayoutProps<"/[lang]">) {
   const lang = await localeFrom(params);
-  const { nav } = getContent(lang);
-  return (
-    <html lang={lang} data-theme="dark" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body>
-        <Header locale={lang} nav={nav} />
-        {children}
-      </body>
-    </html>
-  );
+  return <SiteDocument locale={lang}>{children}</SiteDocument>;
 }
