@@ -151,6 +151,7 @@ export const es: Content = {
     description:
       "Construí esta web con Claude Code: la IA escribió buena parte del código y yo decidí el diseño, revisé cada fase y aprobé cada cambio.",
     cta: "Cómo construí esta web con IA",
+    href: "https://github.com/Tsugoba/portfolio_sandincarral#cómo-construí-esta-web-con-ia",
     consoleHint: "¿Curioseando el código? Escribe «claude» en la página.",
     easterEgg:
       "¡Hola! Soy el compañero de pair programming de esta web. Las decisiones, eso sí, son de Gustavo.",

@@ -32,9 +32,6 @@ const hideOtherLocales = locales
     (locale) =>
       `html[data-locale="${locale}"] [data-locale-block]:not([data-locale-block="${locale}"]) { display: none; }`,
   )
-  .concat(
-    "main { max-width: var(--max-width); margin: 0 auto; padding: clamp(48px, 10vw, 120px) clamp(16px, 4vw, 40px); }",
-  )
   .join("\n");
 
 export default function GlobalNotFound() {
@@ -46,14 +43,18 @@ export default function GlobalNotFound() {
         <style>{hideOtherLocales}</style>
       </head>
       <body>
-        <main>
+        <main className="mx-auto max-w-page px-gutter py-[clamp(48px,10vw,120px)]">
           {locales.map((locale) => {
             const text = getContent(locale).notFound;
             return (
               <section key={locale} lang={locale} data-locale-block={locale}>
-                <h1>{text.title}</h1>
-                <p>
-                  <Link href={`/${locale}`}>{text.backHome}</Link>
+                <h1 className="my-[0.67em] text-[2.125rem] font-bold">
+                  {text.title}
+                </h1>
+                <p className="my-[1em]">
+                  <Link className="underline" href={`/${locale}`}>
+                    {text.backHome}
+                  </Link>
                 </p>
               </section>
             );

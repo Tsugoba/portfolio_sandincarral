@@ -5,10 +5,7 @@ import { matchesRhythm, SECRET_RHYTHM } from "@/lib/rhythm";
 import type { BuiltWithAiContent } from "@/content";
 import { TypedLines } from "../code/TypedLines";
 import { PixelRobot } from "./PixelRobot";
-import styles from "./BuiltWithAi.module.css";
 
-const REPO_README =
-  "https://github.com/Tsugoba/portfolio_sandincarral#cómo-construí-esta-web-con-ia";
 const SECRET = "claude";
 
 function isTypingField(target: EventTarget | null) {
@@ -51,22 +48,28 @@ export function BuiltWithAi({ content }: { content: BuiltWithAiContent }) {
 
   return (
     <section
-      className={styles.card}
+      className="mt-6 rounded-xl border bg-accent p-6"
       aria-labelledby="built-with-ai-title"
       onPointerDown={onPointerDown}
     >
-      <h3 id="built-with-ai-title" className={styles.title}>
+      <h3 id="built-with-ai-title" className="mb-2 text-xl font-bold">
         {content.title}
       </h3>
-      <p className={styles.description}>{content.description}</p>
-      <a className={styles.cta} href={REPO_README}>
+      <p className="mb-4.5 text-md text-muted-foreground">
+        {content.description}
+      </p>
+      <a
+        className="inline-flex min-h-11 items-center rounded-md border border-primary px-4.5 font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+        href={content.href}
+      >
         {content.cta}
       </a>
       <div aria-live="polite" data-easter-egg="">
         {revealed ? (
-          <div className={styles.egg}>
+          <div className="mt-5 flex items-end gap-3.5">
             <PixelRobot />
-            <p className={styles.bubble}>
+            {/* Bocadillo con el pico apuntando al robot. */}
+            <p className="relative mb-4.5 rounded-xl rounded-bl-sm border bg-card px-4 py-3 font-mono text-sm">
               <TypedLines
                 inline
                 trigger="load"

@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import styles from "./CodeWindow.module.css";
 
 export function CodeWindow({
   title,
@@ -9,8 +8,10 @@ export function CodeWindow({
   children: ReactNode;
 }) {
   return (
-    <figure className={styles.window}>
-      <figcaption className={styles.bar}>{title}</figcaption>
+    <figure className="overflow-hidden rounded-xl border bg-card">
+      <figcaption className="border-b px-4.5 py-2.5 font-mono text-xs text-muted-foreground">
+        {title}
+      </figcaption>
       {children}
     </figure>
   );

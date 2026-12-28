@@ -17,7 +17,7 @@ for (const { locale, path, title } of pages) {
     expect(res.status()).toBe(200);
     const html = await res.text();
     expect(html).toContain(`<html lang="${locale}"`);
-    expect(html).toContain(`<h1>${title}</h1>`);
+    expect(html).toMatch(new RegExp(`<h1[^>]*>${title}</h1>`));
   });
 
   test(`${path} tiene título, canónica e idiomas`, async ({ page }) => {

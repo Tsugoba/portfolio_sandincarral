@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import styles from "./ThemeToggle.module.css";
 
 type Theme = "dark" | "light";
 
@@ -39,7 +38,11 @@ export function ThemeToggle({
   }
 
   return (
-    <button type="button" className={styles.toggle} onClick={toggle}>
+    <button
+      type="button"
+      className="min-h-11 rounded-md border bg-card px-3.5 text-sm whitespace-nowrap"
+      onClick={toggle}
+    >
       {theme === "dark" ? labels.toLight : labels.toDark}
     </button>
   );

@@ -145,6 +145,7 @@ export const en: Content = {
     description:
       "I built this site with Claude Code: the AI wrote much of the code, while I made the design decisions, reviewed every phase and approved every change.",
     cta: "How I built this site with AI",
+    href: "https://github.com/Tsugoba/portfolio_sandincarral/blob/main/README.en.md#how-i-built-this-site-with-ai",
     consoleHint: "Poking around the code? Type “claude” anywhere on the page.",
     easterEgg:
       "Hi! I'm the pair programmer behind this site. The decisions, though, are Gustavo's.",

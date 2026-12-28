@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { ProjectContent } from "@/content";
-import styles from "./ScreenshotCarousel.module.css";
+
+const buttonClasses =
+  "inline-grid size-11 place-items-center rounded-md border bg-card hover:border-primary aria-disabled:cursor-default aria-disabled:border-border aria-disabled:text-muted-foreground aria-disabled:opacity-50";
 
 // Carrusel sobre el desplazamiento nativo: se desliza con el dedo, el trackpad
 // o el teclado, y los botones solo mueven ese mismo desplazamiento.
@@ -47,17 +49,22 @@ export function ScreenshotCarousel({
   }
 
   return (
-    <div className={styles.carousel}>
+    <div className="@container min-w-0 rounded-lg bg-background pt-5 pb-3">
+      {/* A los lados asoman las capturas vecinas: se ve que hay más. */}
       <ul
         ref={track}
-        className={styles.track}
+        className="relative flex snap-x snap-mandatory [scrollbar-width:none] gap-4 overflow-x-auto overscroll-x-contain px-[calc((100cqw-var(--slide))/2)] [--slide:min(240px,74cqw)] focus-visible:rounded-lg focus-visible:-outline-offset-2 motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden"
         aria-label={gallery.label}
         tabIndex={0}
         onScroll={onScroll}
       >
         {screenshots.map((screenshot) => (
-          <li key={screenshot.src}>
+          <li
+            key={screenshot.src}
+            className="flex-[0_0_var(--slide)] snap-center"
+          >
             <Image
+              className="w-full rounded-xl"
               src={screenshot.src}
               alt={screenshot.alt}
               width={1080}
@@ -67,20 +74,25 @@ export function ScreenshotCarousel({
           </li>
         ))}
       </ul>
-      <div className={styles.controls}>
+      <div className="mt-3 flex items-center justify-center gap-3">
         <button
           type="button"
+          className={buttonClasses}
           aria-label={gallery.previous}
           aria-disabled={index === 0}
           onClick={() => goTo(index - 1)}
         >
           <Chevron direction="left" />
         </button>
-        <p aria-live="polite">
+        <p
+          className="min-w-[5em] text-center text-md text-muted-foreground tabular-nums"
+          aria-live="polite"
+        >
           {index + 1} {gallery.of} {screenshots.length}
         </p>
         <button
           type="button"
+          className={buttonClasses}
           aria-label={gallery.next}
           aria-disabled={index === last}
           onClick={() => goTo(index + 1)}

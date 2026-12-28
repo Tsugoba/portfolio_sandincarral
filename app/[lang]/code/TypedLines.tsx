@@ -7,7 +7,6 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import styles from "./TypedLines.module.css";
 
 export type CodeToken = {
   text: string;
@@ -29,6 +28,13 @@ type Props = {
 };
 
 const TICK_MS = 16;
+
+const kindClasses: Record<NonNullable<CodeToken["kind"]>, string> = {
+  keyword: "text-code-key",
+  string: "text-code-str",
+  comment: "text-muted-foreground",
+  prompt: "text-primary",
+};
 
 const noSubscription = () => () => {};
 
@@ -119,22 +125,30 @@ export function TypedLines({
   // que no se vea entero un instante antes de animarse.
   const started = animate && (typed > 0 || finished);
   const cursor = (
-    <span className={shown < total ? styles.cursorTyping : styles.cursor} />
+    <span
+      className={`ml-0.5 inline-block h-[1.1em] w-2 align-[-0.2em] bg-primary ${
+        shown < total ? "" : "motion-safe:animate-cursor"
+      }`}
+    />
   );
   const Wrapper = inline ? "span" : "div";
   const Visual = inline ? "span" : "pre";
   return (
     <Wrapper
       ref={ref as never}
-      className={styles.wrapper}
+      className="relative"
       data-typed=""
       data-started={started ? "" : undefined}
     >
-      <span className={styles.srOnly} data-full-text="">
+      <span className="sr-only" data-full-text="">
         {readerText}
       </span>
       <Visual
-        className={inline ? styles.inline : styles.code}
+        className={
+          inline
+            ? "whitespace-pre-wrap"
+            : "px-5.5 py-5 font-mono text-sm leading-[1.85] wrap-anywhere whitespace-pre-wrap"
+        }
         aria-hidden="true"
       >
         {withOffsets(lines).map(({ tokens, newlineAt }, i) => (
@@ -148,13 +162,13 @@ export function TypedLines({
               const pendingPart = token.text.slice(cut);
               const cursorHere =
                 shown >= token.start && shown < token.start + token.text.length;
-              const kind = token.kind ? styles[token.kind] : undefined;
+              const kind = token.kind && kindClasses[token.kind];
               return (
                 <Fragment key={j}>
                   {typedPart ? <span className={kind}>{typedPart}</span> : null}
                   {cursorHere ? cursor : null}
                   {pendingPart ? (
-                    <span className={styles.pending} data-pending="">
+                    <span className="invisible" data-pending="">
                       {pendingPart}
                     </span>
                   ) : null}

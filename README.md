@@ -1,5 +1,7 @@
 # sandincarral.es
 
+Español · [English](README.en.md)
+
 [![CI](https://github.com/Tsugoba/portfolio_sandincarral/actions/workflows/ci.yml/badge.svg)](https://github.com/Tsugoba/portfolio_sandincarral/actions/workflows/ci.yml)
 
 Portfolio personal de **Gustavo Sandin Carral**, desarrollador frontend (React / Next.js) en camino a la dirección de proyectos.
@@ -7,6 +9,7 @@ Portfolio personal de **Gustavo Sandin Carral**, desarrollador frontend (React /
 ## Stack
 
 - [Next.js](https://nextjs.org) (App Router, generación estática) + TypeScript
+- [Tailwind CSS 4](https://tailwindcss.com)
 - ESLint
 - Vitest + Testing Library (tests unitarios)
 - Playwright (tests e2e)
@@ -40,10 +43,18 @@ La web queda en http://localhost:3000.
 La web está en español (`/es`, por defecto) e inglés (`/en`).
 
 - **Rutas:** las páginas viven bajo `app/[lang]`, salvo la política de privacidad de Koban, que tiene URL fijas sin prefijo de idioma: `/koban/privacidad` y `/koban/privacy` (`app/koban/`). `proxy.ts` redirige cualquier ruta sin idioma a `/es` + la ruta (por ejemplo, `/proyectos` → `/es/proyectos`). Los archivos estáticos no pasan por el proxy.
+- **README:** está en español (`README.md`) e inglés (`README.en.md`); la tarjeta «Hecha con IA» enlaza al del idioma de la página. Si cambias uno, cambia el otro.
 - **Textos:** están en `content/es.ts` y `content/en.ts`, con el mismo tipo `Content`. El tipo está dividido por secciones en `content/types/` (`hero.ts`, `project.ts`, `experience.ts`…), y `content/types/index.ts` los compone. Para cambiar un texto, edítalo en los dos idiomas. Si falta una traducción, `npm run typecheck` falla, y un test comprueba que los dos idiomas tienen la misma estructura y ningún texto vacío.
 - **Página 404:** `app/global-not-found.tsx` es única para toda la web y se sirve como HTML estático. Lleva un bloque por idioma con los textos de `notFound`; un script mínimo en la cabecera elige el idioma por la URL (`/es/...`, `/en/...`) antes de pintar y oculta el resto. Sin JavaScript se ven los dos idiomas.
 - **Código en inglés:** componentes, tipos, funciones y campos van en inglés; los textos visibles y los nombres de los tests, en español.
 - **Imágenes y CV:** en `public/` (foto, capturas de Koban por idioma) y `public/cv/` (CV en PDF por idioma).
+
+## Estilos
+
+Los estilos son clases de Tailwind CSS 4 en cada componente. `app/globals.css` define el tema: los colores (claro y oscuro), la tipografía, los radios y los puntos de corte.
+
+- **Colores:** las variables usan los nombres de shadcn/ui (`background`, `card`, `primary`…) y cambian con `data-theme`. La paleta de serie de Tailwind está desactivada: solo se pueden usar los colores de esta web.
+- **Tema claro y oscuro:** un script mínimo aplica el tema guardado antes de pintar, así que la página no parpadea.
 
 ## Despliegue
 

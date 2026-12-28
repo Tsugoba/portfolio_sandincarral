@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { locales, type Locale } from "@/i18n/config";
 import { pathInLocale } from "@/i18n/routes";
-import styles from "./LanguageSwitcher.module.css";
 
 export function LanguageSwitcher({
   current,
@@ -16,10 +15,14 @@ export function LanguageSwitcher({
   const pathname = usePathname();
   const router = useRouter();
   return (
-    <nav className={styles.switcher} aria-label={label}>
+    <nav
+      className="inline-flex overflow-hidden rounded-md border text-xs font-semibold"
+      aria-label={label}
+    >
       {locales.map((locale) => (
         <Link
           key={locale}
+          className="inline-grid min-h-10.5 min-w-11 place-items-center text-muted-foreground aria-[current=page]:bg-card aria-[current=page]:text-foreground"
           href={pathInLocale(pathname, locale)}
           hrefLang={locale}
           lang={locale}

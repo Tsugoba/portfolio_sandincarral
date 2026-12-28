@@ -1,55 +1,71 @@
 import type { ExperienceContent } from "@/content";
-import styles from "./Experience.module.css";
-import shared from "./section.module.css";
+import { Section } from "./Section";
 
 export function Experience({ content }: { content: ExperienceContent }) {
   return (
-    <section
-      id="experiencia"
-      className={shared.section}
-      aria-labelledby="experience-title"
-    >
-      <h2 id="experience-title" className={shared.title}>
-        {content.title}
-      </h2>
+    <Section id="experiencia" titleId="experience-title" title={content.title}>
       <ol
-        className={`${shared.card} ${styles.jobs}`}
+        className="mb-12 divide-y rounded-xl border bg-card"
         aria-label={content.title}
       >
         {content.jobs.map((job) => (
-          <li key={job.dates}>
-            <p className={job.current ? styles.datesCurrent : styles.dates}>
+          <li
+            key={job.dates}
+            className="grid grid-cols-[190px_minmax(0,1fr)] gap-x-8 gap-y-2 px-7 py-5.5 max-md:grid-cols-1 max-md:p-5"
+          >
+            {/* Solo el puesto actual usa el acento: el color indica estado, no decora. */}
+            <p
+              className={`font-mono text-sm tabular-nums ${
+                job.current ? "text-primary" : "text-muted-foreground"
+              }`}
+            >
               {job.dates}
             </p>
             <div>
-              <p className={styles.role}>
+              <p className="font-bold">
                 {job.role} · {job.company}
               </p>
-              <p className={styles.description}>{job.description}</p>
+              <p className="mt-0.5 max-w-[44em] text-base text-muted-foreground">
+                {job.description}
+              </p>
             </div>
           </li>
         ))}
       </ol>
       {content.cases.map((item) => (
-        <article key={item.title} className={styles.case}>
-          <p className={styles.caseLabel}>{item.label}</p>
-          <h3 className={styles.caseTitle}>{item.title}</h3>
-          <dl className={styles.star}>
-            <div className={shared.card}>
-              <dt>{content.labels.context}</dt>
-              <dd>{item.context}</dd>
-            </div>
-            <div className={shared.card}>
-              <dt>{content.labels.action}</dt>
-              <dd>{item.action}</dd>
-            </div>
-            <div className={`${shared.card} ${styles.result}`}>
-              <dt>{content.labels.result}</dt>
-              <dd>{item.result}</dd>
-            </div>
+        <article key={item.title} className="not-last:mb-10">
+          <p className="text-sm text-muted-foreground">{item.label}</p>
+          <h3 className="mt-1 mb-4 text-2xl font-bold">{item.title}</h3>
+          <dl className="grid grid-cols-3 gap-4 max-md:grid-cols-1">
+            <CaseStep label={content.labels.context} text={item.context} />
+            <CaseStep label={content.labels.action} text={item.action} />
+            <CaseStep
+              label={content.labels.result}
+              text={item.result}
+              highlighted
+            />
           </dl>
         </article>
       ))}
-    </section>
+    </Section>
+  );
+}
+
+function CaseStep({
+  label,
+  text,
+  highlighted = false,
+}: {
+  label: string;
+  text: string;
+  highlighted?: boolean;
+}) {
+  return (
+    <div
+      className={`rounded-xl border px-6 py-5.5 ${highlighted ? "bg-accent" : "bg-card"}`}
+    >
+      <dt className="mb-1.5 font-mono text-xs text-primary">{label}</dt>
+      <dd className="text-base">{text}</dd>
+    </div>
   );
 }

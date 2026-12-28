@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import styles from "./FeaturedProject.module.css";
 
 const noSubscription = () => () => {};
 
@@ -42,7 +41,7 @@ export function RoadmapBar({
   return (
     <div
       ref={ref}
-      className={styles.bar}
+      className="mb-4 h-2 overflow-hidden rounded-sm bg-border max-sm:hidden"
       role="progressbar"
       aria-label={name}
       aria-valuemin={0}
@@ -50,7 +49,10 @@ export function RoadmapBar({
       aria-valuenow={Math.round(percent)}
       aria-valuetext={label}
     >
-      <div className={styles.barFill} style={{ width: `${width}%` }} />
+      <div
+        className="h-full rounded-sm bg-primary motion-safe:transition-[width] motion-safe:duration-800 motion-safe:ease-out"
+        style={{ width: `${width}%` }}
+      />
     </div>
   );
 }
