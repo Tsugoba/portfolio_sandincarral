@@ -45,6 +45,27 @@ test.describe("cabecera en móvil", () => {
     await expect(burger).toBeFocused();
   });
 
+  test("el menú se cierra al tocar fuera, pero no al tocar dentro", async ({
+    page,
+  }) => {
+    await page.goto("/es");
+    const header = page.getByRole("banner");
+    const burger = header.getByRole("button", { name: "Menú" });
+    await burger.tap();
+    await header.getByRole("button", { name: "Modo claro" }).tap();
+    await expect(burger).toHaveAttribute("aria-expanded", "true");
+    await page.touchscreen.tap(195, 800);
+    await expect(burger).toHaveAttribute("aria-expanded", "false");
+    await expect(
+      header.getByRole("navigation", { name: "Secciones" }),
+    ).toBeHidden();
+    // Tocar fuera no estropea el botón: vuelve a abrir y a cerrar.
+    await burger.tap();
+    await expect(burger).toHaveAttribute("aria-expanded", "true");
+    await burger.tap();
+    await expect(burger).toHaveAttribute("aria-expanded", "false");
+  });
+
   test("el menú abierto forma un solo bloque con la cabecera", async ({
     page,
   }) => {
@@ -57,13 +78,18 @@ test.describe("cabecera en móvil", () => {
         .evaluate((el) => getComputedStyle(el).backgroundColor);
     // Mismo fondo opaco: el contenido de la página no asoma en la unión.
     await expect
-      .poll(async () => (await background("header")) === (await background("#site-menu")))
+      .poll(
+        async () =>
+          (await background("header")) === (await background("#site-menu")),
+      )
       .toBe(true);
     const headerBox = (await header.boundingBox())!;
     const firstLink = (await header
       .getByRole("link", { name: "Proyectos" })
       .boundingBox())!;
-    expect(firstLink.y - (headerBox.y + headerBox.height)).toBeLessThanOrEqual(1);
+    expect(firstLink.y - (headerBox.y + headerBox.height)).toBeLessThanOrEqual(
+      1,
+    );
   });
 
   test("la cabecera queda fija al hacer scroll", async ({ page }) => {

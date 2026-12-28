@@ -63,3 +63,34 @@ test("al deslizar, el contador sigue a la captura visible", async ({
   await expect(page.getByText("2 de 5", { exact: true })).toBeVisible();
   await expect.poll(() => offset(1)).toBeLessThan(2);
 });
+
+test("con el navegador a tirones no se pierde ningún clic", async ({
+  page,
+}) => {
+  await page.goto("/es");
+  const { list } = carousel(page, "es");
+  await list.scrollIntoViewIfNeeded();
+  // Bloquea el hilo principal 150 ms cada vez, como un móvil lento, y pulsa
+  // «siguiente» en cuanto la captura anterior queda centrada.
+  await list.evaluate(async (el) => {
+    const jank = setInterval(() => {
+      const start = performance.now();
+      while (performance.now() - start < 150);
+    }, 160);
+    const next = el.parentElement!.querySelectorAll("button")[1];
+    for (let i = 1; i < el.children.length; i++) {
+      next.click();
+      const deadline = performance.now() + 4000;
+      const offset = () => {
+        const box = el.getBoundingClientRect();
+        const slide = el.children[i].getBoundingClientRect();
+        return Math.abs(slide.x + slide.width / 2 - box.x - box.width / 2);
+      };
+      while (offset() > 2 && performance.now() < deadline) {
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+      }
+    }
+    clearInterval(jank);
+  });
+  await expect(page.getByText("5 de 5", { exact: true })).toBeVisible();
+});

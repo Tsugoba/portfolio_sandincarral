@@ -24,6 +24,7 @@ export function ScreenshotCarousel({
     const list = track.current;
     if (!list || target < 0 || target > last) return;
     const slide = list.children[target] as HTMLElement;
+    clearTimeout(settle.current);
     setIndex(target);
     list.scrollTo({
       left: slide.offsetLeft - (list.clientWidth - slide.offsetWidth) / 2,
@@ -42,7 +43,10 @@ export function ScreenshotCarousel({
         const slide = child as HTMLElement;
         return Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center);
       });
-      setIndex(distances.indexOf(Math.min(...distances)));
+      const nearest = Math.min(...distances);
+      // En un equipo lento, la pausa puede llegar a mitad de camino: solo cuenta
+      // si hay una captura centrada, que es donde siempre acaba el desplazamiento.
+      if (nearest < 2) setIndex(distances.indexOf(nearest));
     }, 120);
   }
 
