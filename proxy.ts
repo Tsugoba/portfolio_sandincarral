@@ -1,12 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, locales } from "@/i18n/config";
+import { isKobanPrivacyPath } from "@/i18n/routes";
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const hasLocale = locales.some(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
   );
-  if (hasLocale) return;
+  if (hasLocale || isKobanPrivacyPath(pathname)) return;
 
   const url = request.nextUrl.clone();
   const [, first = "", ...rest] = pathname.split("/");

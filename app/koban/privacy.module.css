@@ -1,0 +1,47 @@
+.policy {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 64px) clamp(16px, 4vw, 40px) 80px;
+  overflow-wrap: break-word;
+}
+
+.policy h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.75rem, 5vw, 2.375rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.policy h2 {
+  margin: 40px 0 8px;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.policy p,
+.policy ul {
+  margin: 0 0 16px;
+}
+
+.policy ul {
+  padding-left: 1.25em;
+}
+
+.policy li {
+  margin-bottom: 8px;
+}
+
+.policy li::marker,
+.policy a {
+  color: var(--accent);
+}
+
+.policy .updated {
+  margin-bottom: 28px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.policy .lead {
+  font-size: 1.1875rem;
+}

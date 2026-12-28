@@ -1,3 +1,4 @@
+import { kobanPrivacyPaths } from "@/i18n/routes";
 import type { Content } from "./types";
 
 export const en: Content = {
@@ -33,13 +34,40 @@ export const en: Content = {
     name: "Koban",
     description:
       "Android app to manage your personal finances: accounts, expenses, income and transfers. Built with React and Capacitor.",
-    screenshotAlt:
-      "Koban home screen: total balance, income and expenses for the month",
+    gallery: {
+      label: "Koban screenshots",
+      previous: "Previous screenshot",
+      next: "Next screenshot",
+      of: "of",
+      screenshots: [
+        {
+          src: "/koban-home-en.png",
+          alt: "Koban home screen: total balance, income and expenses for the month",
+        },
+        {
+          src: "/koban-transactions-en.png",
+          alt: "Transactions in Koban: expenses and income grouped by day, with search and filters",
+        },
+        {
+          src: "/koban-budgets-en.png",
+          alt: "Budgets in Koban: spent and remaining amounts for each category",
+        },
+        {
+          src: "/koban-weekly-summary-en.png",
+          alt: "Weekly summary in Koban: balance and comparison with the previous week",
+        },
+        {
+          src: "/koban-privacy-en.png",
+          alt: "Koban in dark mode: no sign-up, no servers, and data encrypted on the phone",
+        },
+      ],
+    },
     facts: [
       { label: "Role", value: "The whole product, solo" },
       { label: "Model", value: "Free with in-app purchases" },
       { label: "Stack", value: "React, Capacitor, Android" },
     ],
+    privacy: { label: "Privacy policy", href: kobanPrivacyPaths.en },
     roadmap: {
       title: "Roadmap",
       phase: "phase 3 of 4",

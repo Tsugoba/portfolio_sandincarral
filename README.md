@@ -39,7 +39,7 @@ La web queda en http://localhost:3000.
 
 La web está en español (`/es`, por defecto) e inglés (`/en`).
 
-- **Rutas:** todas las páginas viven bajo `app/[lang]`. `proxy.ts` redirige cualquier ruta sin idioma a `/es` + la ruta (por ejemplo, `/proyectos` → `/es/proyectos`). Los archivos estáticos no pasan por el proxy.
+- **Rutas:** las páginas viven bajo `app/[lang]`, salvo la política de privacidad de Koban, que tiene URL fijas sin prefijo de idioma: `/koban/privacidad` y `/koban/privacy` (`app/koban/`). `proxy.ts` redirige cualquier ruta sin idioma a `/es` + la ruta (por ejemplo, `/proyectos` → `/es/proyectos`). Los archivos estáticos no pasan por el proxy.
 - **Textos:** están en `content/es.ts` y `content/en.ts`, con el mismo tipo `Content`. El tipo está dividido por secciones en `content/types/` (`hero.ts`, `project.ts`, `experience.ts`…), y `content/types/index.ts` los compone. Para cambiar un texto, edítalo en los dos idiomas. Si falta una traducción, `npm run typecheck` falla, y un test comprueba que los dos idiomas tienen la misma estructura y ningún texto vacío.
 - **Página 404:** `app/global-not-found.tsx` es única para toda la web y se sirve como HTML estático. Lleva un bloque por idioma con los textos de `notFound`; un script mínimo en la cabecera elige el idioma por la URL (`/es/...`, `/en/...`) antes de pintar y oculta el resto. Sin JavaScript se ven los dos idiomas.
 - **Código en inglés:** componentes, tipos, funciones y campos van en inglés; los textos visibles y los nombres de los tests, en español.
