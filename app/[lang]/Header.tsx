@@ -57,7 +57,7 @@ export function Header({ locale, nav }: { locale: Locale; nav: NavContent }) {
           >
             GS
           </span>
-          <span className="max-xs:sr-only">Gustavo Sandin Carral</span>
+          <span className="max-xs:sr-only">Gustavo Sandín Carral</span>
         </a>
         <Button
           ref={burger}

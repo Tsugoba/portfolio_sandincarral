@@ -1,3 +1,10 @@
+/** Etapa dentro de un mismo puesto, por ejemplo tras un cambio de stack. */
+export type JobStage = {
+  dates: string;
+  title: string;
+  description: string;
+};
+
 export type Job = {
   /** Puesto actual: su fecha se destaca con el color de acento. */
   current?: boolean;
@@ -5,6 +12,8 @@ export type Job = {
   role: string;
   company: string;
   description: string;
+  /** De la más reciente a la más antigua. */
+  stages?: JobStage[];
 };
 
 export type Case = {

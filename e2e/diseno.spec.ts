@@ -42,7 +42,7 @@ test("la cabecera muestra secciones, idioma y tema en escritorio", async ({
 test("la foto y la captura caben en su contenedor", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/es");
-  for (const name of ["Gustavo Sandin Carral", /Pantalla de inicio de Koban/]) {
+  for (const name of ["Gustavo Sandín Carral", /Pantalla de inicio de Koban/]) {
     const img = page.getByRole("img", { name });
     const fits = await img.evaluate((el) => {
       const parent = el.parentElement!.getBoundingClientRect();
@@ -66,7 +66,7 @@ test("el foco de teclado es visible", async ({ page }) => {
 
 test("la foto de la cabecera se carga con prioridad", async ({ page }) => {
   await page.goto("/es");
-  const photo = page.getByRole("img", { name: "Gustavo Sandin Carral" });
+  const photo = page.getByRole("img", { name: "Gustavo Sandín Carral" });
   expect(await photo.getAttribute("loading")).not.toBe("lazy");
   await expect(photo).toHaveAttribute("fetchpriority", "high");
 });
@@ -78,7 +78,7 @@ test.describe("foto en móvil", () => {
     page,
   }) => {
     await page.goto("/es");
-    const photo = page.getByRole("img", { name: "Gustavo Sandin Carral" });
+    const photo = page.getByRole("img", { name: "Gustavo Sandín Carral" });
     await expect(photo).toBeVisible();
     const src = await photo.evaluate((img: HTMLImageElement) => img.currentSrc);
     const width = Number(new URL(src).searchParams.get("w"));

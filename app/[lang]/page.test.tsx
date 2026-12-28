@@ -32,7 +32,7 @@ describe.each(["es", "en"] as const)("portada en %s", (locale) => {
   test("el h1 es el nombre", () => {
     render(<Hero content={content.hero} />);
     expect(
-      screen.getByRole("heading", { level: 1, name: /Gustavo Sandin Carral/ }),
+      screen.getByRole("heading", { level: 1, name: /Gustavo Sandín Carral/ }),
     ).toBeInTheDocument();
     expect(screen.getByText(content.hero.headline)).toBeInTheDocument();
     expect(
@@ -61,7 +61,13 @@ describe.each(["es", "en"] as const)("portada en %s", (locale) => {
       screen.getByRole("heading", { level: 2, name: content.experience.title }),
     ).toBeInTheDocument();
     const jobs = screen.getByRole("list", { name: content.experience.title });
-    expect(within(jobs).getAllByRole("listitem")).toHaveLength(3);
+    // Solo los hijos directos: las etapas de un puesto son una lista anidada.
+    expect(jobs.children).toHaveLength(3);
+    const stages = content.experience.jobs[0].stages ?? [];
+    expect(stages).toHaveLength(2);
+    for (const stage of stages) {
+      expect(within(jobs).getByText(stage.title)).toBeInTheDocument();
+    }
     for (const item of content.experience.cases) {
       expect(
         screen.getByRole("heading", { level: 3, name: item.title }),

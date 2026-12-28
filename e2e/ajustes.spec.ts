@@ -12,7 +12,7 @@ test.describe("móvil", () => {
     const header = (await page.getByRole("banner").boundingBox())!;
     expect(header.height).toBeLessThan(130);
     await expect(
-      page.getByRole("link", { name: /Gustavo Sandin Carral/ }).first(),
+      page.getByRole("link", { name: /Gustavo Sandín Carral/ }).first(),
     ).toBeVisible();
   });
 

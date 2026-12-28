@@ -20,6 +20,12 @@ function terminalLines(content: EducationContent): CodeLine[] {
       { text: " ls education/certifications" },
     ],
     ...content.certifications.map((cert) => entry(cert.label, cert.name)),
+    [],
+    [
+      { text: "$", kind: "prompt", decorative: true },
+      { text: " ls education/courses" },
+    ],
+    ...content.courses.map((course) => entry(course.label, course.name)),
   ];
 }
 

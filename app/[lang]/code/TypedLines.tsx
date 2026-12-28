@@ -124,12 +124,16 @@ export function TypedLines({
   // Con html.motion, el CSS oculta el texto hasta que empieza a escribirse, para
   // que no se vea entero un instante antes de animarse.
   const started = animate && (typed > 0 || finished);
+  // El cursor no ocupa sitio en la línea: si lo hiciera, al pasar por una línea
+  // llena la partiría en dos y movería todo lo que hay debajo.
   const cursor = (
-    <span
-      className={`ml-0.5 inline-block h-[1.1em] w-2 align-[-0.2em] bg-primary ${
-        shown < total ? "" : "motion-safe:animate-cursor"
-      }`}
-    />
+    <span className="relative">
+      <span
+        className={`absolute bottom-[0.075em] left-0.5 h-[1.1em] w-2 bg-primary ${
+          shown < total ? "" : "motion-safe:animate-cursor"
+        }`}
+      />
+    </span>
   );
   const Wrapper = inline ? "span" : "div";
   const Visual = inline ? "span" : "pre";

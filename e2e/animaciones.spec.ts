@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const lastStep = "// 5. La IA ayuda; las decisiones son mías";
+const lastStep = "6. Reviso y decido yo";
 
 // Texto ya escrito: excluye la parte pendiente, que ocupa su sitio pero no se ve.
 function typedText(selector: string) {
@@ -36,7 +36,7 @@ test("la terminal de formación también se escribe", async ({ page }) => {
   await page.locator("#formacion pre").scrollIntoViewIfNeeded();
   await expect
     .poll(() => typedTerminal(page), { timeout: 5000 })
-    .toContain("AI For Everyone");
+    .toContain("Spring Boot Fundamentals");
 });
 
 test("el bloque no cambia de alto mientras se escribe", async ({ page }) => {
@@ -63,7 +63,7 @@ test.describe("con reducir movimiento", () => {
       timeout: 500,
     });
     await expect(page.locator("#formacion pre")).toContainText(
-      "AI For Everyone",
+      "Spring Boot Fundamentals",
       {
         timeout: 500,
       },
@@ -71,7 +71,7 @@ test.describe("con reducir movimiento", () => {
   });
 });
 
-const greeting = "hola, soy Gustavo Sandin Carral";
+const greeting = "hola, soy Gustavo Sandín Carral";
 const typedGreeting = typedText("h1 [aria-hidden='true']");
 
 test("el saludo se escribe al cargar", async ({ page }) => {
@@ -155,4 +155,37 @@ test("el saludo no aparece entero y desaparece antes de escribirse", async ({
   const drops = samples.filter((n, i) => i > 0 && n < samples[i - 1]);
   expect(drops).toEqual([]);
   expect(Math.max(...samples)).toBeGreaterThan(20);
+});
+
+test.describe("en móvil", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  for (const lang of ["es", "en"]) {
+    for (const section of ["como-trabajo", "formacion"]) {
+      test(`escribir #${section} no mueve lo que hay debajo (${lang})`, async ({
+        page,
+      }) => {
+        await page.goto(`/${lang}`);
+        await page.evaluate(() => document.fonts.ready);
+        // Mide el alto en cada fotograma hasta que termina de escribirse.
+        const heights = await page
+          .locator(`#${section} pre`)
+          .evaluate(async (pre) => {
+            const seen = new Set([pre.getBoundingClientRect().height]);
+            pre.scrollIntoView({ block: "center" });
+            const limit = performance.now() + 6000;
+            let started = false;
+            while (performance.now() < limit) {
+              await new Promise(requestAnimationFrame);
+              seen.add(pre.getBoundingClientRect().height);
+              const pending = pre.querySelector("[data-pending]");
+              if (pending) started = true;
+              if (started && !pending) return [...seen];
+            }
+            throw new Error("no ha terminado de escribirse");
+          });
+        expect(heights).toHaveLength(1);
+      });
+    }
+  }
 });
