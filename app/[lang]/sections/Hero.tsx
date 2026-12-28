@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
 import type { HeroContent } from "@/content";
 import { TypedLines } from "../code/TypedLines";
 
@@ -34,18 +35,12 @@ export function Hero({ content }: { content: HeroContent }) {
           {content.summary}
         </p>
         <p className="mt-8 flex flex-wrap gap-3">
-          <a
-            className="inline-flex min-h-12 items-center rounded-md bg-primary px-5.5 font-semibold text-primary-foreground"
-            href="#proyectos"
-          >
-            {content.viewProjects}
-          </a>
-          <a
-            className="inline-flex min-h-12 items-center rounded-md border px-5.5 font-semibold"
-            href="#contacto"
-          >
-            {content.contactMe}
-          </a>
+          <Button asChild size="lg">
+            <a href="#proyectos">{content.viewProjects}</a>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <a href="#contacto">{content.contactMe}</a>
+          </Button>
         </p>
       </div>
       <Image

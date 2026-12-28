@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Card } from "@/components/ui/card";
 
 export function CodeWindow({
   title,
@@ -8,11 +9,13 @@ export function CodeWindow({
   children: ReactNode;
 }) {
   return (
-    <figure className="overflow-hidden rounded-xl border bg-card">
-      <figcaption className="border-b px-4.5 py-2.5 font-mono text-xs text-muted-foreground">
-        {title}
-      </figcaption>
-      {children}
-    </figure>
+    <Card asChild className="overflow-hidden">
+      <figure>
+        <figcaption className="border-b px-4.5 py-2.5 font-mono text-xs text-muted-foreground">
+          {title}
+        </figcaption>
+        {children}
+      </figure>
+    </Card>
   );
 }

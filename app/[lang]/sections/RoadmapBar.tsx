@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Progress } from "@/components/ui/progress";
 
 const noSubscription = () => () => {};
 
@@ -37,22 +38,14 @@ export function RoadmapBar({
     return () => observer.disconnect();
   }, [animate, inView]);
 
-  const width = animate && !inView ? 0 : percent;
   return (
-    <div
+    <Progress
       ref={ref}
-      className="mb-4 h-2 overflow-hidden rounded-sm bg-border max-sm:hidden"
-      role="progressbar"
+      className="mb-4 max-sm:hidden"
       aria-label={name}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-valuenow={Math.round(percent)}
-      aria-valuetext={label}
-    >
-      <div
-        className="h-full rounded-sm bg-primary motion-safe:transition-[width] motion-safe:duration-800 motion-safe:ease-out"
-        style={{ width: `${width}%` }}
-      />
-    </div>
+      value={Math.round(percent)}
+      fill={animate && !inView ? 0 : percent}
+      getValueLabel={() => label}
+    />
   );
 }

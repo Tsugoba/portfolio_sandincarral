@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import type { ProjectContent } from "@/content";
 import { RoadmapBar } from "./RoadmapBar";
 import { RoadmapSteps } from "./RoadmapSteps";
@@ -15,7 +16,7 @@ function progress(content: ProjectContent) {
 export function FeaturedProject({ content }: { content: ProjectContent }) {
   return (
     <Section id="proyectos" titleId="projects-title" title={content.title}>
-      <div className="rounded-xl border bg-card p-[clamp(22px,4vw,40px)]">
+      <Card className="p-[clamp(22px,4vw,40px)]">
         <div className="grid grid-cols-[340px_minmax(0,1fr)] items-center gap-10 max-md:grid-cols-1 max-md:gap-7">
           <ScreenshotCarousel gallery={content.gallery} />
           <div>
@@ -62,7 +63,7 @@ export function FeaturedProject({ content }: { content: ProjectContent }) {
             steps={content.roadmap.steps}
           />
         </div>
-      </div>
+      </Card>
     </Section>
   );
 }

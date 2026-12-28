@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 import type { NavContent } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -48,17 +49,19 @@ export function Header({ locale, nav }: { locale: Locale; nav: NavContent }) {
           </span>
           <span className="max-xs:sr-only">Gustavo Sandin Carral</span>
         </a>
-        <button
+        <Button
           ref={burger}
           type="button"
-          className="inline-grid size-11 place-items-center rounded-md border bg-card lg:hidden"
+          variant="control"
+          size="icon"
+          className="lg:hidden"
           aria-expanded={open}
           aria-controls="site-menu"
           aria-label={nav.openMenu}
           onClick={() => setOpen((value) => !value)}
         >
           <BurgerIcon open={open} />
-        </button>
+        </Button>
         <div
           id="site-menu"
           className={`flex items-center gap-6 max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:flex-col max-lg:items-stretch max-lg:gap-4 max-lg:border-b max-lg:bg-background max-lg:px-gutter max-lg:pb-6 ${
