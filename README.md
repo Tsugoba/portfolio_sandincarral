@@ -37,6 +37,7 @@ La web queda en http://localhost:3000.
 | `npm run typecheck` | Genera los tipos de rutas de Next y comprueba TypeScript          |
 | `npm test`          | Tests unitarios con Vitest                                        |
 | `npm run test:e2e`  | Tests e2e con Playwright contra el build de producción            |
+| `npm run cv`        | Genera los dos CV en PDF en `public/cv/`                          |
 
 ## Idiomas y contenido
 
@@ -48,6 +49,7 @@ La web está en español (`/es`, por defecto) e inglés (`/en`).
 - **Página 404:** `app/global-not-found.tsx` es única para toda la web y se sirve como HTML estático. Lleva un bloque por idioma con los textos de `notFound`; un script mínimo en la cabecera elige el idioma por la URL (`/es/...`, `/en/...`) antes de pintar y oculta el resto. Sin JavaScript se ven los dos idiomas.
 - **Código en inglés:** componentes, tipos, funciones y campos van en inglés; los textos visibles y los nombres de los tests, en español.
 - **Imágenes y CV:** en `public/` (foto, capturas de Koban por idioma) y `public/cv/` (CV en PDF por idioma).
+- **CV:** los textos están en `cv/content.mjs` y el diseño en `cv/template.mjs`. Tras un cambio, `npm run cv` genera los dos PDF y falla si alguno no cabe en una página.
 
 ## Estilos
 

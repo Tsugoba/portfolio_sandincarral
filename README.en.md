@@ -28,15 +28,16 @@ The site runs at http://localhost:3000.
 
 ## Scripts
 
-| Script              | What it does                                              |
-| ------------------- | --------------------------------------------------------- |
-| `npm run dev`       | Development server                                        |
-| `npm run build`     | Production build                                          |
-| `npm run start`     | Serves the production build                               |
-| `npm run lint`      | ESLint on the whole project (any warning fails)           |
-| `npm run typecheck` | Generates Next.js route types and checks TypeScript       |
-| `npm test`          | Unit tests with Vitest                                    |
-| `npm run test:e2e`  | e2e tests with Playwright against the production build    |
+| Script              | What it does                                           |
+| ------------------- | ------------------------------------------------------ |
+| `npm run dev`       | Development server                                     |
+| `npm run build`     | Production build                                       |
+| `npm run start`     | Serves the production build                            |
+| `npm run lint`      | ESLint on the whole project (any warning fails)        |
+| `npm run typecheck` | Generates Next.js route types and checks TypeScript    |
+| `npm test`          | Unit tests with Vitest                                 |
+| `npm run test:e2e`  | e2e tests with Playwright against the production build |
+| `npm run cv`        | Generates both PDF CVs in `public/cv/`                 |
 
 ## Languages and content
 
@@ -48,6 +49,7 @@ The site is in Spanish (`/es`, the default) and English (`/en`).
 - **404 page:** `app/global-not-found.tsx` is shared by the whole site and served as static HTML. It has one block per language with the `notFound` texts; a tiny script in the head picks the language from the URL (`/es/...`, `/en/...`) before painting and hides the other. Without JavaScript, both languages are shown.
 - **Code in English:** components, types, functions and fields are in English; visible text and test names are in Spanish.
 - **Images and CV:** in `public/` (photo, Koban screenshots per language) and `public/cv/` (one PDF CV per language).
+- **CV:** the texts live in `cv/content.mjs` and the design in `cv/template.mjs`. After a change, `npm run cv` generates both PDFs and fails if either does not fit on one page.
 
 ## Styling
 
