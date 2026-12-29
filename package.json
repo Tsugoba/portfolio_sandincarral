@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "cv": "node cv/build.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^6.0.1",
